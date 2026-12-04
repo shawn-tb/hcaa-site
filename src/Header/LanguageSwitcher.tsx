@@ -11,9 +11,12 @@ import type { Locale } from '@/i18n/config'
  * languages, the [slug] route redirects to the translated URL.
  */
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
-  const pathname = usePathname() || '/'
-  const enPath = locale === 'zh' ? pathname.replace(/^\/zh(?=\/|$)/, '') || '/' : pathname
-  const zhPath = locale === 'zh' ? pathname : pathname === '/' ? '/zh' : `/zh${pathname}`
+  // During prerendering the pathname is the internal one (/en/about), so drop
+  // either locale prefix to get the visitor-facing path, then add /zh back.
+  const raw = usePathname() || '/'
+  const path = raw.replace(/^\/(en|zh)(?=\/|$)/, '') || '/'
+  const enPath = path
+  const zhPath = path === '/' ? '/zh' : `/zh${path}`
 
   return (
     <ul aria-label="Language / 语言" className="site-lang">
