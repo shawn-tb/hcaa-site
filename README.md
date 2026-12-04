@@ -45,6 +45,7 @@ Images that could not be found are listed in `content-export/missing-media.txt`.
 6. Redeploy so the static pages are built with the content.
 
 After changing collections or fields, create a migration with `pnpm payload migrate:create <name>` and commit it.
+Run it with `BLOB_READ_WRITE_TOKEN` set (any placeholder value works), because the Blob plugin adds a column to `media`.
 
 ## How the migration maps WordPress
 
