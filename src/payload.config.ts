@@ -64,6 +64,8 @@ export default buildConfig({
     schemaName: process.env.DATABASE_SCHEMA || 'payload',
     pool: {
       connectionString: process.env.POSTGRES_URL || process.env.DATABASE_URL || '',
+      // Keep connections low: Supabase's pooler limits clients, and builds render pages in parallel
+      max: Number(process.env.DATABASE_POOL_MAX || 3),
     },
     // Production databases are changed only through migrations (pnpm payload migrate:create)
     prodMigrations: migrations,
