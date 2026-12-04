@@ -31,3 +31,15 @@ export async function POST(req: Request): Promise<Response> {
   })
   return Response.json(result)
 }
+
+// One-time trigger for the header, footer and home page setup (seedSite).
+// Enabled only while SITE_SETUP_TOKEN is set in the Vercel project.
+export async function GET(req: Request): Promise<Response> {
+  const token = process.env.SITE_SETUP_TOKEN
+  const url = new URL(req.url)
+  if (!token || url.searchParams.get('token') !== token || url.searchParams.get('only') !== 'site') {
+    return new Response('Forbidden', { status: 403 })
+  }
+  const payload = await getPayload({ config })
+  return Response.json(await seedSite(payload, path.join(process.cwd(), 'content-export')))
+}
