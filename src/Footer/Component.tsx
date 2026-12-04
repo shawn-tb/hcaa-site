@@ -10,6 +10,11 @@ import { getCachedGlobal } from '@/utilities/getGlobals'
 import { linkHref, newTabProps } from '@/components/site/linkHref'
 import { formatPostDate } from '@/components/site/formatDate'
 
+const brand = {
+  en: { name: 'Hwa Chong Alumni Association', other: '华中校友会' },
+  zh: { name: '华中校友会', other: 'Hwa Chong Alumni Association' },
+}
+
 export async function Footer({ locale }: { locale: Locale }) {
   const footer = await getCachedGlobal('footer', 1, locale)()
   const payload = await getPayload({ config: configPromise })
@@ -28,7 +33,11 @@ export async function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer">
       <div className="site-container site-footer__grid">
-        <section>
+        <section className="site-footer__brand">
+          <p className="site-footer__name">{brand[locale].name}</p>
+          <p className="site-footer__other" lang={locale === 'en' ? 'zh-Hans' : 'en'}>
+            {brand[locale].other}
+          </p>
           <h3 className="site-footer__title">{footer?.addressTitle}</h3>
           <p className="site-footer__address">{footer?.address}</p>
         </section>
@@ -57,11 +66,11 @@ export async function Footer({ locale }: { locale: Locale }) {
                 <li key={post.id}>
                   <Link href={postPath(locale, post.slug || '')}>
                     <span className="site-footer__thumb">
-                      {thumb ? <Image alt="" height={36} src={thumb} width={36} /> : <Image alt="" height={36} src="/hcaa-logo.png" width={36} />}
+                      {thumb ? <Image alt="" height={56} src={thumb} width={56} /> : <Image alt="" height={56} src="/hcaa-logo.png" width={56} />}
                     </span>
                     <span>
                       <strong>{post.title}</strong>
-                      <time dateTime={post.publishedAt || undefined}>{formatPostDate(post.publishedAt, locale, true)}</time>
+                      <time dateTime={post.publishedAt || undefined}>{formatPostDate(post.publishedAt, locale)}</time>
                     </span>
                   </Link>
                 </li>

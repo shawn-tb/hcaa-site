@@ -1,7 +1,7 @@
 /*
  * Hwa Chong Alumni Association site styles.
- * Colours, sizes and spacing follow the Enfold theme settings used on the
- * WordPress site (wp-content/uploads/dynamic_avia/enfold_child.css).
+ * Colours come from the Enfold theme on the WordPress site; headings use
+ * Source Serif 4 with Noto Serif SC for Chinese, body text Open Sans.
  */
 
 :root {
@@ -19,6 +19,7 @@
   --hc-container: 1010px;
   --hc-font: 'Open Sans Variable', 'Open Sans', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei',
     'Noto Sans SC', sans-serif;
+  --hc-serif: 'Source Serif 4 Variable', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
 }
 
 body.site {
@@ -71,53 +72,32 @@ body.site {
 }
 
 /* ---------------------------------------------------------------- header */
+/* White bar with a crimson top rule; stays at the top while scrolling */
 
 .site-header {
-  background: #fff;
-  border-bottom: 1px solid var(--hc-border);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 50;
-}
-
-.site-topbar {
-  background: #f8f8f8;
+  background: #fff;
+  border-top: 3px solid var(--hc-red);
   border-bottom: 1px solid var(--hc-border);
-  font-size: 11px;
-  line-height: 30px;
-
-  & .site-topbar__inner {
-    display: flex;
-    justify-content: flex-end;
-  }
-}
-
-.site-lang {
-  display: flex;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  & a {
-    color: var(--hc-meta);
-  }
-  & a[aria-current] {
-    color: var(--hc-heading);
-  }
 }
 
 .site-header__main {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 90px;
-  gap: 24px;
+  gap: 20px;
+  min-height: 84px;
 }
 
-.site-logo img {
-  display: block;
-  width: auto;
-  height: 58px;
+.site-logo {
+  margin-right: auto;
+
+  & img {
+    display: block;
+    width: auto;
+    height: 54px;
+  }
 }
 
 .site-nav__list {
@@ -133,50 +113,66 @@ body.site {
   }
 
   & .site-nav__link {
+    position: relative;
     display: flex;
     align-items: center;
-    height: 90px;
-    padding-inline: 13px;
-    color: #808080;
-    font-size: 13px;
+    gap: 6px;
+    height: 84px;
+    padding-inline: 11px;
+    color: var(--hc-heading);
+    font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    /* crimson rule that slides in under the active item */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 22px;
+      height: 2px;
+      background: var(--hc-red);
+      scale: 0 1;
+      transform-origin: left;
+      transition: scale 0.25s ease;
+    }
   }
 
-  /* Enfold's thin dividers between menu items */
-  & .site-nav__item + .site-nav__item .site-nav__link::before {
+  /* small chevron on items with a dropdown */
+  & .has-sub > .site-nav__link::before {
     content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    height: 14px;
-    translate: 0 -50%;
-    border-left: 1px solid var(--hc-border);
+    order: 2;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    rotate: 45deg;
+    opacity: 0.6;
   }
 
   & .site-nav__item:hover > .site-nav__link,
   & .site-nav__item:focus-within > .site-nav__link {
-    background: #f0f0f0;
-    color: #444;
-  }
+    color: var(--hc-red);
 
-  & .site-nav__link:hover {
-    color: #444;
+    &::after {
+      scale: 1 1;
+    }
   }
 
   & .site-nav__sub {
     position: absolute;
-    top: 100%;
+    top: calc(100% - 12px);
     left: 0;
-    min-width: 208px;
+    min-width: 240px;
     margin: 0;
-    padding: 0;
+    padding: 8px 0;
     list-style: none;
     background: #fff;
-    border: 1px solid var(--hc-border);
-    border-top: 2px solid var(--hc-primary);
-    box-shadow: 0 8px 15px rgb(0 0 0 / 0.08);
+    border-top: 2px solid var(--hc-red);
+    box-shadow: 0 14px 36px rgb(73 0 13 / 0.14);
     opacity: 0;
     visibility: hidden;
     translate: 0 6px;
@@ -187,17 +183,15 @@ body.site {
 
     & a {
       display: block;
-      padding: 9px 15px;
-      color: #666;
-      font-size: 12px;
-      border-bottom: 1px solid var(--hc-border);
-    }
-    & li:last-child a {
-      border-bottom: 0;
-    }
-    & a:hover {
-      background: #f8f8f8;
+      padding: 10px 20px;
       color: #444;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    & a:hover,
+    & a:focus-visible {
+      background: var(--hc-bg);
+      color: var(--hc-red);
     }
   }
 
@@ -209,10 +203,40 @@ body.site {
   }
 }
 
+/* EN / 中文 switch */
+.site-lang {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  border: 1px solid var(--hc-border);
+  border-radius: 999px;
+
+  & a {
+    display: block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    color: var(--hc-meta);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  & a:hover {
+    color: var(--hc-red);
+  }
+  & a[aria-current] {
+    background: var(--hc-red);
+    color: #fff;
+  }
+}
+
 .site-nav__toggle {
   display: none;
+  flex: none;
   width: 44px;
   height: 44px;
+  margin-right: -10px;
   border: 0;
   background: none;
   cursor: pointer;
@@ -224,7 +248,7 @@ body.site {
     width: 22px;
     height: 2px;
     margin-inline: auto;
-    background: #444;
+    background: var(--hc-heading);
     content: '';
   }
   & .site-nav__burger::before {
@@ -238,43 +262,51 @@ body.site {
 /* Mobile menu: a native popover, so it needs no JavaScript and closes on Esc */
 .site-mobile-nav {
   inset: 0 0 auto auto;
-  width: min(320px, 85vw);
+  width: min(340px, 88vw);
   height: 100dvh;
   margin: 0;
-  padding: 24px 0;
+  padding: 28px 0;
   border: 0;
+  border-left: 3px solid var(--hc-red);
   background: #fff;
-  box-shadow: -8px 0 24px rgb(0 0 0 / 0.15);
+  box-shadow: -12px 0 32px rgb(73 0 13 / 0.18);
   overflow-y: auto;
 
   &::backdrop {
-    background: rgb(0 0 0 / 0.4);
+    background: rgb(73 0 13 / 0.35);
   }
   & .site-nav__list {
     flex-direction: column;
   }
-  & .site-nav__link,
-  & .site-nav__sub a {
+  & .site-nav__link {
     display: block;
-    padding: 10px 24px;
-    color: #444;
-    font-size: 14px;
+    padding: 14px 28px;
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: 19px;
     font-weight: 600;
-    border-bottom: 1px solid var(--hc-border);
+  }
+  & a.site-nav__link:hover {
+    color: var(--hc-red);
   }
   & .site-nav__sub {
-    margin: 0;
+    margin: -6px 0 10px;
     padding: 0;
     list-style: none;
 
     & a {
-      padding-left: 40px;
-      font-weight: 400;
+      display: block;
+      padding: 7px 28px 7px 44px;
+      color: #555;
+      font-size: 15px;
+    }
+    & a:hover {
+      color: var(--hc-red);
     }
   }
 }
 
-@media (width < 990px) {
+@media (width < 1100px) {
   .site-nav {
     display: none;
   }
@@ -282,33 +314,36 @@ body.site {
     display: block;
   }
   .site-header__main {
-    min-height: 72px;
+    min-height: 68px;
   }
   .site-logo img {
-    height: 46px;
+    height: 44px;
   }
 }
 
 /* ------------------------------------------------------------- title bar */
+/* Inner pages: breadcrumbs above a serif page title */
 
 .title-bar {
-  background: #fff;
+  background: var(--hc-bg);
   border-bottom: 1px solid var(--hc-border);
 
   & .title-bar__inner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 24px;
-    padding-block: 20px;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+    padding-block: clamp(32px, 5vw, 56px) clamp(28px, 4vw, 44px);
   }
   & .title-bar__title {
     margin: 0;
+    max-width: 24ch;
     color: var(--hc-heading);
-    font-size: 18px;
+    font-family: var(--hc-serif);
+    font-size: clamp(30px, 4vw, 46px);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.12;
+    text-wrap: balance;
   }
   & .title-bar__crumbs ol {
     display: flex;
@@ -317,14 +352,19 @@ body.site {
     padding: 0;
     list-style: none;
     color: var(--hc-meta);
-    font-size: 11px;
+    font-size: 13px;
   }
   & .title-bar__crumbs li + li::before {
     content: '/';
-    margin-inline: 6px;
+    margin-inline: 8px;
+    color: #bbb;
   }
   & .title-bar__crumbs a {
-    color: var(--hc-meta);
+    color: var(--hc-red);
+  }
+  & .title-bar__crumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
 
@@ -345,6 +385,7 @@ body.site {
   & h3,
   & h4 {
     color: var(--hc-heading);
+    font-family: var(--hc-serif);
     font-weight: 600;
     line-height: 1.3;
     margin: 1.4em 0 0.6em;
@@ -415,10 +456,6 @@ body.site {
  * and a vertical 华中校友会 plaque), everything below kept quiet. Headings use
  * Source Serif 4 with Noto Serif SC, its Chinese counterpart; body stays Open Sans.
  */
-
-:root {
-  --hc-serif: 'Source Serif 4 Variable', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-}
 
 .page--home {
   background: #fff;
@@ -899,38 +936,62 @@ body.site {
 
 .site-footer {
   background: var(--hc-maroon);
-  color: #ddd;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 14px;
 
   & a {
     color: #fff;
   }
   & a:hover {
-    color: #aaa;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & :focus-visible {
+    outline-color: #fff;
   }
   & .site-footer__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    padding-block: 50px 40px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.3fr);
+    gap: 40px clamp(32px, 5vw, 64px);
+    padding-block: clamp(48px, 6vw, 72px);
+  }
+  & .site-footer__name {
+    margin: 0;
+    color: #fff;
+    font-family: var(--hc-serif);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  & .site-footer__other {
+    margin: 6px 0 28px;
+    color: rgb(255 255 255 / 0.65);
+    font-size: 15px;
   }
   & .site-footer__title {
     margin: 0 0 14px;
     color: #fff;
-    font-size: 15px;
+    font-family: var(--hc-serif);
+    font-size: 18px;
     font-weight: 600;
-    text-transform: uppercase;
+  }
+  & .site-footer__brand .site-footer__title {
+    margin-bottom: 6px;
+    font-family: var(--hc-font);
+    font-size: 13px;
+    color: rgb(255 255 255 / 0.65);
   }
   & .site-footer__address {
     margin: 0;
     white-space: pre-line;
-    font-size: 14px;
+    line-height: 1.6;
   }
   & .site-footer__links {
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 12px;
-    line-height: 2.3;
+    line-height: 2.1;
   }
   & .site-footer__news {
     margin: 0;
@@ -938,31 +999,36 @@ body.site {
     list-style: none;
 
     & li + li {
-      margin-top: 12px;
+      margin-top: 16px;
     }
     & a {
       display: flex;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 14px;
     }
     & strong {
       display: block;
-      font-size: 12px;
-      line-height: 1.5;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
     }
     & time {
       display: block;
-      color: #919191;
-      font-size: 11px;
+      margin-top: 3px;
+      color: rgb(255 255 255 / 0.6);
+      font-size: 12px;
     }
   }
   & .site-footer__thumb {
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: 56px;
+    height: 56px;
     background: #fff;
     overflow: hidden;
 
     & img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -971,8 +1037,14 @@ body.site {
 }
 
 .site-socket {
-  background: var(--hc-socket);
-  color: #eee;
-  font-size: 11px;
-  padding-block: 18px;
+  background: var(--hc-red);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 13px;
+  padding-block: 16px;
+}
+
+@media (width < 860px) {
+  .site-footer .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
 }

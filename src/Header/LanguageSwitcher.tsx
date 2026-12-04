@@ -16,15 +16,15 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const zhPath = locale === 'zh' ? pathname : pathname === '/' ? '/zh' : `/zh${pathname}`
 
   return (
-    <ul className="site-lang">
+    <ul aria-label="Language / 语言" className="site-lang">
       <li>
-        <Link aria-current={locale === 'en' ? 'true' : undefined} href={enPath} hrefLang="en" lang="en">
-          English
+        <Link aria-current={locale === 'en' ? 'true' : undefined} href={enPath} hrefLang="en" lang="en" title="English">
+          EN
         </Link>
       </li>
       <li>
-        <Link aria-current={locale === 'zh' ? 'true' : undefined} href={zhPath} hrefLang="zh-Hans" lang="zh-Hans">
-          简体中文
+        <Link aria-current={locale === 'zh' ? 'true' : undefined} href={zhPath} hrefLang="zh-Hans" lang="zh-Hans" title="简体中文">
+          中文
         </Link>
       </li>
     </ul>

@@ -55,11 +55,6 @@ export async function Header({ locale }: { locale: Locale }) {
 
   return (
     <header className="site-header">
-      <div className="site-topbar">
-        <div className="site-container site-topbar__inner">
-          <LanguageSwitcher locale={locale} />
-        </div>
-      </div>
       <div className="site-container site-header__main">
         <Link aria-label={t[locale].home} className="site-logo" href={localePath(locale, '/')}>
           <Image alt="" height={109} priority src="/hcaa-logo.png" width={228} />
@@ -67,6 +62,7 @@ export async function Header({ locale }: { locale: Locale }) {
         <nav aria-label={t[locale].menu} className="site-nav">
           {nav}
         </nav>
+        <LanguageSwitcher locale={locale} />
         <button className="site-nav__toggle" popoverTarget="site-mobile-nav" type="button">
           <span aria-hidden="true" className="site-nav__burger" />
           <span className="sr-only">{t[locale].menu}</span>
