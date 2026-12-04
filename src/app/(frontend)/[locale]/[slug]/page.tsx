@@ -8,7 +8,8 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
-import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { RenderBlocks, fullWidth } from '@/blocks/RenderBlocks'
+import { getSection, SectionNav } from '@/components/site/SectionNav'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -63,15 +64,25 @@ export default async function Page({ params: paramsPromise }: Args) {
   if (page) {
     const { hero, layout } = page
     const isHome = decodedSlug === 'home'
+    const section = isHome ? null : await getSection(locale, url)
+    // A page that opens with a titled hero banner uses it in place of the title bar
+    const [first, ...rest] = layout || []
+    const heroFirst = !isHome && first?.blockType === 'heroBanner' && Boolean(first.heading)
+    const body = heroFirst ? rest : layout || []
+    // Pages built only from full-width blocks lay themselves out, like the home page
+    const allWide = body.length > 0 && body.every((b) => fullWidth.has(b.blockType))
+    const crumbs = section && !section.links.find((l) => l.current && l.href === section.parent.href) ? [section.parent] : []
     return (
-      <article className={isHome ? 'page page--home' : 'page'}>
+      <article className={isHome ? 'page page--home' : allWide ? 'page page--wide' : 'page'}>
         <PageClient />
         <PayloadRedirects disableNotFound url={url} />
         {draft && <LivePreviewListener />}
-        {!isHome && <TitleBar locale={locale} title={page.title || ''} />}
+        {heroFirst && <RenderBlocks blocks={[first]} locale={locale} />}
+        {!isHome && !heroFirst && <TitleBar crumbs={crumbs} locale={locale} title={page.title || ''} />}
+        {section && <SectionNav section={section} />}
         {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
-        <div className={isHome ? undefined : 'site-container page__body'}>
-          <RenderBlocks blocks={layout} locale={locale} />
+        <div className={isHome || allWide ? undefined : 'site-container page__body'}>
+          <RenderBlocks blocks={body} locale={locale} />
         </div>
       </article>
     )

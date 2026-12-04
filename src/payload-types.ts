@@ -206,6 +206,8 @@ export interface Page {
     | CtaBandBlock
     | FeatureCardsBlock
     | LatestNewsBlock
+    | PillarsBlock
+    | PeopleBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -557,6 +559,62 @@ export interface LatestNewsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'latestNews';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PillarsBlock".
+ */
+export interface PillarsBlock {
+  heading: string;
+  /**
+   * Short introduction shown large beside the points.
+   */
+  lead?: string | null;
+  /**
+   * Optional pull-quote shown above the section.
+   */
+  quote?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pillars';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PeopleBlock".
+ */
+export interface PeopleBlock {
+  heading?: string | null;
+  style: 'portraits' | 'names' | 'timeline';
+  intro?: string | null;
+  /**
+   * Use one group with no title if the people need no grouping.
+   */
+  groups?:
+    | {
+        title?: string | null;
+        people?:
+          | {
+              name: string;
+              altName?: string | null;
+              role?: string | null;
+              detail?: string | null;
+              photo?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'people';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1198,6 +1256,8 @@ export interface PagesSelect<T extends boolean = true> {
         ctaBand?: T | CtaBandBlockSelect<T>;
         featureCards?: T | FeatureCardsBlockSelect<T>;
         latestNews?: T | LatestNewsBlockSelect<T>;
+        pillars?: T | PillarsBlockSelect<T>;
+        people?: T | PeopleBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1283,6 +1343,51 @@ export interface FeatureCardsBlockSelect<T extends boolean = true> {
 export interface LatestNewsBlockSelect<T extends boolean = true> {
   heading?: T;
   count?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PillarsBlock_select".
+ */
+export interface PillarsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  lead?: T;
+  quote?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PeopleBlock_select".
+ */
+export interface PeopleBlockSelect<T extends boolean = true> {
+  heading?: T;
+  style?: T;
+  intro?: T;
+  groups?:
+    | T
+    | {
+        title?: T;
+        people?:
+          | T
+          | {
+              name?: T;
+              altName?: T;
+              role?: T;
+              detail?: T;
+              photo?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
