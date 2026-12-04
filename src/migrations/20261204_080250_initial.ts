@@ -1,7 +1,11 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
-  await db.execute(sql`CREATE SCHEMA IF NOT EXISTS "payload";`)
+  // On Supabase the schema is created ahead of time and owned by the app role,
+  // which has no CREATE right on the database itself.
+  await db.execute(
+    sql.raw(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'payload') THEN CREATE SCHEMA "payload"; END IF; END $$;`),
+  )
   await db.execute(sql`
    CREATE TYPE "payload"."_locales" AS ENUM('en', 'zh');
   CREATE TYPE "payload"."enum_pages_hero_links_link_type" AS ENUM('reference', 'custom');
