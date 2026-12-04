@@ -318,7 +318,6 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
-  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -473,6 +472,18 @@ export interface User {
  */
 export interface HeroBannerBlock {
   image: number | Media;
+  /**
+   * Large title over the photo. Leave empty for a photo only.
+   */
+  heading?: string | null;
+  /**
+   * Short line above the title, such as the motto.
+   */
+  tagline?: string | null;
+  /**
+   * Set vertically on a red strip at the right edge, such as 华中校友会.
+   */
+  sideText?: string | null;
   height?: ('large' | 'medium' | 'small') | null;
   focus?: ('top' | 'center' | 'bottom') | null;
   id?: string | null;
@@ -1214,6 +1225,9 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface HeroBannerBlockSelect<T extends boolean = true> {
   image?: T;
+  heading?: T;
+  tagline?: T;
+  sideText?: T;
   height?: T;
   focus?: T;
   id?: T;
@@ -1397,7 +1411,6 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   wpFile?: T;
   caption?: T;
-  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;

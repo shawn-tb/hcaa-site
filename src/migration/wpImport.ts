@@ -586,7 +586,9 @@ export async function seedSite(payload: Payload, contentDir: string) {
   const hero = await mediaId('2018/04/PANO_20180403_121022-scaled.jpg')
   const [img1, img2, img3] = await Promise.all(['2018/07/2.png', '2018/07/1.png', '2018/07/3.png'].map(mediaId))
   const homeEn = [
-    ...(hero ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top' }] : []),
+    ...(hero
+      ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top', tagline: 'Live with Passion, Lead with Compassion', heading: 'Hwa Chong Alumni Association', sideText: '华中校友会' }]
+      : []),
     { blockType: 'ctaBand', heading: 'Want to take part in our exclusive activities?\nSign up here to be a member!', link: page(382, 'Become A Member') },
     {
       blockType: 'featureCards',
@@ -600,7 +602,9 @@ export async function seedSite(payload: Payload, contentDir: string) {
     { blockType: 'latestNews', heading: 'Latest News', count: 5 },
   ]
   const homeZh = [
-    ...(hero ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top' }] : []),
+    ...(hero
+      ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top', tagline: 'Hwa Chong Alumni Association', heading: '华中校友会', sideText: '自强不息' }]
+      : []),
     { blockType: 'ctaBand', heading: '不想错过只限会员参加的活动吧？\n那就点击这里，加入我们！', link: page(618, '会员申请') },
     {
       blockType: 'featureCards',

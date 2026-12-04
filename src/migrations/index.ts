@@ -1,6 +1,7 @@
 import * as migration_20261204_080250_initial from './20261204_080250_initial';
 import * as migration_20261204_082628_blob_storage_fields from './20261204_082628_blob_storage_fields';
 import * as migration_20261204_091824_enfold_design from './20261204_091824_enfold_design';
+import * as migration_20261204_143350_hero_text from './20261204_143350_hero_text';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261204_091824_enfold_design.up,
     down: migration_20261204_091824_enfold_design.down,
-    name: '20261204_091824_enfold_design'
+    name: '20261204_091824_enfold_design',
+  },
+  {
+    up: migration_20261204_143350_hero_text.up,
+    down: migration_20261204_143350_hero_text.down,
+    name: '20261204_143350_hero_text'
   },
 ];

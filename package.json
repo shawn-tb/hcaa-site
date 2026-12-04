@@ -26,6 +26,8 @@
   },
   "dependencies": {
     "@fontsource-variable/open-sans": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.1",
     "@payloadcms/admin-bar": "3.94.2",
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/live-preview-react": "3.94.2",

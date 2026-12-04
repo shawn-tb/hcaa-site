@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 
 import '@fontsource-variable/open-sans'
+import '@fontsource-variable/source-serif-4/opsz.css'
+import '@fontsource/noto-serif-sc/600.css'
 import React from 'react'
 
 import { AdminBar } from '@/components/AdminBar'

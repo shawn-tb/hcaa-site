@@ -6,6 +6,14 @@ export const HeroBanner: Block = {
   labels: { singular: 'Hero banner', plural: 'Hero banners' },
   fields: [
     { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    { name: 'heading', type: 'text', admin: { description: 'Large title over the photo. Leave empty for a photo only.' } },
+    { name: 'tagline', type: 'text', admin: { description: 'Short line above the title, such as the motto.' } },
+    {
+      name: 'sideText',
+      label: 'Vertical text',
+      type: 'text',
+      admin: { description: 'Set vertically on a red strip at the right edge, such as 华中校友会.' },
+    },
     {
       name: 'height',
       type: 'select',
