@@ -33,13 +33,14 @@ export async function GET(req: Request): Promise<Response> {
   const blobToken = process.env.BLOB_READ_WRITE_TOKEN
   const source = url.searchParams.get('mediaUrl') || 'https://www.hcalumni.sg/wp-content/uploads'
   const from = Number(url.searchParams.get('from') || 0)
+  const to = Number(url.searchParams.get('to') || Number.MAX_SAFE_INTEGER)
   const checkOnly = url.searchParams.get('check') === '1'
   const deadline = Date.now() + Number(url.searchParams.get('seconds') || 240) * 1000
 
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'media',
-    where: { id: { greater_than: from } },
+    where: { and: [{ id: { greater_than: from } }, { id: { less_than_equal: to } }] },
     sort: 'id',
     limit: 0,
     pagination: false,
@@ -100,7 +101,7 @@ export async function GET(req: Request): Promise<Response> {
   }
 
   // A few at a time keeps the source site and the database pool comfortable
-  const BATCH = 3
+  const BATCH = Math.min(Number(url.searchParams.get('batch') || 3), 8)
   for (let i = 0; i < docs.length; i += BATCH) {
     if (Date.now() > deadline) break
     const batch = docs.slice(i, i + BATCH)
