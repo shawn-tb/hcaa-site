@@ -1,26 +1,39 @@
 import React from 'react'
 
 import type { Post } from '@/payload-types'
-import type { Locale } from '@/i18n/config'
+import { localePath, type Locale } from '@/i18n/config'
 
-import { RelatedPosts } from '@/blocks/RelatedPosts/Component'
 import RichText from '@/components/RichText'
-import { PostHero } from '@/heros/PostHero'
+import { TitleBar } from '@/components/site/TitleBar'
+import { formatPostDate } from '@/components/site/formatDate'
+
+const newsLabel = { en: 'News', zh: '最新动态' }
 
 export function PostView({ post, locale }: { post: Post; locale: Locale }) {
+  const categories = (post.categories || []).filter((c) => typeof c === 'object')
   return (
-    <article className="pt-16 pb-16" lang={locale === 'zh' ? 'zh-Hans' : 'en'}>
-      <PostHero post={post} />
-
-      <div className="flex flex-col items-center gap-4 pt-8">
-        <div className="container">
-          <RichText className="max-w-[48rem] mx-auto" data={post.content} enableGutter={false} />
-          {post.relatedPosts && post.relatedPosts.length > 0 && (
-            <RelatedPosts
-              className="mt-12 max-w-[52rem] lg:grid lg:grid-cols-subgrid col-start-1 col-span-3 grid-rows-[2fr]"
-              docs={post.relatedPosts.filter((p) => typeof p === 'object')}
-            />
-          )}
+    <article lang={locale === 'zh' ? 'zh-Hans' : 'en'}>
+      <TitleBar
+        as="p"
+        crumbs={[{ label: newsLabel[locale], href: localePath(locale, '/posts') }]}
+        locale={locale}
+        title={newsLabel[locale]}
+      />
+      <div className="site-container post">
+        <header className="post__header">
+          <h1 className="post__title">{post.title}</h1>
+          <p className="post__meta">
+            <time dateTime={post.publishedAt || undefined}>{formatPostDate(post.publishedAt, locale)}</time>
+            {categories.length > 0 && (
+              <>
+                {' / '}
+                {categories.map((c) => (typeof c === 'object' ? c.title : '')).join(', ')}
+              </>
+            )}
+          </p>
+        </header>
+        <div className="post__content">
+          <RichText data={post.content} enableGutter={false} enableProse={false} />
         </div>
       </div>
     </article>

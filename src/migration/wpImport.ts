@@ -483,3 +483,156 @@ export async function runImport(payload: Payload, options: ImportOptions): Promi
   payload.logger.info('Import finished')
   return { done: true, message: `Import finished: ${mediaMap.size} media` }
 }
+
+// ------------------------------------------------------------- site setup ----
+/**
+ * Rebuilds the WordPress home page, main menu and footer in Payload, using the
+ * same texts, images and links as the Enfold theme on hcalumni.sg. Re-running
+ * it resets those three to the WordPress version.
+ */
+export async function seedSite(payload: Payload, contentDir: string) {
+  opts = { content: contentDir, limit: Infinity }
+  const pages = await readJSON<WpDoc[]>('pages')
+
+  // Any WordPress page id (English or Chinese version) -> Payload page id
+  const pageByWpId = new Map<number, number | string>()
+  for (const p of pages) {
+    const ids = Object.values(p.locales).map((v) => v!.wpId)
+    const primary = (p.locales.en || p.locales.zh)!.wpId
+    const found = await payload.find({ collection: 'pages', where: { wpId: { equals: primary } }, limit: 1, depth: 0, draft: true })
+    if (found.docs[0]) for (const id of ids) pageByWpId.set(id, found.docs[0].id)
+  }
+  const mediaId = async (file: string) =>
+    (await payload.find({ collection: 'media', where: { wpFile: { equals: file } }, limit: 1, depth: 0 })).docs[0]?.id
+
+  type L = { type: 'reference' | 'custom'; url?: string; label?: string; newTab?: boolean; reference?: { relationTo: 'pages'; value: number | string } }
+  const page = (wpId: number, label?: string): L => {
+    const id = pageByWpId.get(wpId)
+    return id ? { type: 'reference', label, reference: { relationTo: 'pages', value: id } } : { type: 'custom', label, url: '#' }
+  }
+  const url = (u: string, label?: string, newTab = false): L => ({ type: 'custom', url: u, label, newTab })
+
+  // The WordPress "News" and "Hua Ling" pages were only post/PDF lists from the
+  // page builder. News now lives at /posts; send the old URLs there.
+  for (const wpId of [15]) {
+    const id = pageByWpId.get(wpId)
+    if (id) await payload.update({ collection: 'pages', id, data: { _status: 'draft' } as never, context: ctx })
+  }
+  for (const [from, to] of [['/news', '/posts'], ['/zh/消息', '/zh/posts']]) {
+    const f = await payload.find({ collection: 'redirects', where: { from: { equals: from } }, limit: 1, depth: 0 })
+    if (!f.docs[0]) await payload.create({ collection: 'redirects', data: { from, to: { type: 'custom', url: to } }, context: ctx })
+  }
+
+  // ---- main menu (WordPress "Main Menu" and "画面")
+  const navEn = [
+    { link: url('https://www.hwachongfoundation.org.sg/', 'Hwa Chong Foundation', true) },
+    { link: page(96, 'About'), subItems: [{ link: page(892, 'Advisors') }, { link: page(6707, 'Council') }, { link: page(903, 'Honorary Presidents') }, { link: page(378, 'Presidents – Past and Present') }] },
+    { link: url('#', 'Events'), subItems: [{ link: page(4260, 'Photo Gallery') }] },
+    { link: page(17, 'Activities') },
+    { link: url('/posts', 'News') },
+    { link: page(578, 'Publications'), subItems: [{ link: page(578, 'Hua Ling') }, { link: page(3697, 'Hwa Chong Centennial Commemorative Book') }] },
+    { link: page(98, 'Contact Us') },
+    { link: page(382, 'Join Us') },
+  ]
+  const navZh = [
+    { link: page(611, '关于我们'), subItems: [{ link: page(899, '顾问') }, { link: page(6794, '理事会') }, { link: page(906, '名誉会长') }, { link: page(615, '历届会长') }, { link: page(7619, '华中基金会可发放的奖项与赞助金') }] },
+    { link: page(616, '例常活动'), subItems: [{ link: page(7150, '照片库') }] },
+    { link: url('/zh/posts', '最新动态') },
+    { link: page(620, '刊物'), subItems: [{ link: page(620, '华岭') }, { link: page(3722, '百年华中情') }] },
+    { link: page(617, '联络我们') },
+    { link: page(618, '加入我们') },
+  ]
+  // A "#" link renders as a plain menu heading (it only opens its dropdown)
+  await payload.updateGlobal({ slug: 'header', locale: 'en', data: { navItems: navEn } as never, context: ctx })
+  await payload.updateGlobal({ slug: 'header', locale: 'zh', data: { navItems: navZh } as never, context: ctx })
+
+  // ---- footer
+  await payload.updateGlobal({
+    slug: 'footer',
+    locale: 'en',
+    context: ctx,
+    data: {
+      addressTitle: 'Address',
+      linksTitle: 'Other Links',
+      newsTitle: 'Latest News',
+      address: '681 Bukit Timah Road #02-01\nSingapore 269782',
+      copyright: '© Copyright - Hwa Chong Alumni Association',
+      navItems: [
+        { link: url('http://schs.sg/', 'SCHS', true) },
+        { link: url('http://www.hci.edu.sg/', 'HCI', true) },
+        { link: url('http://www.hcis.edu.sg/', 'HCIS', true) },
+      ],
+    } as never,
+  })
+  await payload.updateGlobal({
+    slug: 'footer',
+    locale: 'zh',
+    context: ctx,
+    data: {
+      addressTitle: '地址',
+      linksTitle: '其他链接',
+      newsTitle: '最新动态',
+      address: '681 Bukit Timah Road #02-01\nSingapore 269782',
+      copyright: '© 版权所有 - 华中校友会',
+      navItems: [
+        { link: url('https://www.schs.sg/', '新加坡南洋华侨中学', true) },
+        { link: url('http://www.hci.edu.sg/', '华侨中学', true) },
+        { link: url('http://www.hcis.edu.sg/', '华中国际', true) },
+      ],
+    } as never,
+  })
+
+  // ---- home page
+  const hero = await mediaId('2018/04/PANO_20180403_121022-scaled.jpg')
+  const [img1, img2, img3] = await Promise.all(['2018/07/2.png', '2018/07/1.png', '2018/07/3.png'].map(mediaId))
+  const homeEn = [
+    ...(hero ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top' }] : []),
+    { blockType: 'ctaBand', heading: 'Want to take part in our exclusive activities?\nSign up here to be a member!', link: page(382, 'Become A Member') },
+    {
+      blockType: 'featureCards',
+      overlapPrevious: true,
+      cards: [
+        { image: img1, title: 'About', text: 'We are one of the largest alumni associations in Singapore. We endeavour to bond and drive relationship and interaction among all in the Hwa Chong family.', link: page(96) },
+        { image: img2, title: 'Event Gallery', text: 'We have an active calendar of activities, from regular courses and common interest group meetings, to ad-hoc performances and workshop. Check our past events and come join our activities!', link: page(4260) },
+        { image: img3, title: 'Activities', text: 'We aim to build relationship among alumni, staff and students of Hwa Chong Institution and Hwa Chong International School. We also aim to assist in the development and advancement of the schools.', link: page(17) },
+      ],
+    },
+    { blockType: 'latestNews', heading: 'Latest News', count: 5 },
+  ]
+  const homeZh = [
+    ...(hero ? [{ blockType: 'heroBanner', image: hero, height: 'large', focus: 'top' }] : []),
+    { blockType: 'ctaBand', heading: '不想错过只限会员参加的活动吧？\n那就点击这里，加入我们！', link: page(618, '会员申请') },
+    {
+      blockType: 'featureCards',
+      overlapPrevious: true,
+      cards: [
+        { image: img1, title: '关于我们', text: '我们是新加坡国内最大的校友会组织之一。我们致力于增进华中大家庭的感情及建立推广成员之间的互动。', link: page(611) },
+        { image: img2, title: '活动', text: '我们有一系列的活动，种类繁多，从定期进行的课程，到其他不定期的表演节目或讲座等。欢迎前来参加！点击这里，看看有什么合适的选择。', link: page(7150) },
+        { image: img3, title: '宗旨', text: '我们关心及辅助母校的发展，也致力于培养促进校友与母校的联系。', link: page(616) },
+      ],
+    },
+    { blockType: 'latestNews', heading: '最新动态', count: 5 },
+  ]
+  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, locale: 'en', limit: 1, depth: 0, draft: true })).docs[0]
+  const homeData = (locale: Locale, layout: unknown[]) => ({
+    _status: 'published',
+    title: locale === 'en' ? 'Home' : '主页',
+    slug: 'home',
+    generateSlug: false,
+    hero: { type: 'none' },
+    layout,
+    meta: {
+      title: locale === 'en' ? 'Hwa Chong Alumni Association' : '华中校友会',
+      description:
+        locale === 'en'
+          ? 'Hwa Chong Alumni Association: one of the largest alumni associations in Singapore, bringing together the Hwa Chong family.'
+          : '华中校友会：新加坡最大的校友会组织之一，增进华中大家庭的感情与联系。',
+    },
+  })
+  let homeId = home?.id
+  if (!homeId) homeId = (await payload.create({ collection: 'pages', locale: 'en', data: homeData('en', homeEn) as never, context: ctx })).id
+  else await payload.update({ collection: 'pages', id: homeId, locale: 'en', data: homeData('en', homeEn) as never, context: ctx })
+  await payload.update({ collection: 'pages', id: homeId, locale: 'zh', data: homeData('zh', homeZh) as never, context: ctx })
+
+  return { done: true, message: `Site set up: home page ${homeId}, menu and footer in English and Chinese` }
+}

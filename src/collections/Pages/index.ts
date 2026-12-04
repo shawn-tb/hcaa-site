@@ -7,6 +7,10 @@ import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { HeroBanner } from '../../blocks/HeroBanner/config'
+import { CtaBand } from '../../blocks/CtaBand/config'
+import { FeatureCards } from '../../blocks/FeatureCards/config'
+import { LatestNews } from '../../blocks/LatestNews/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { unicodeSlugify } from '@/utilities/unicodeSlugify'
@@ -74,7 +78,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [HeroBanner, CtaBand, FeatureCards, LatestNews, Content, MediaBlock, CallToAction, Archive, FormBlock],
               required: true,
               localized: true,
               admin: {

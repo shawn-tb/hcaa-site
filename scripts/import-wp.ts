@@ -13,7 +13,7 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 
 import config from '../src/payload.config'
-import { runImport } from '../src/migration/wpImport'
+import { runImport, seedSite } from '../src/migration/wpImport'
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`)
@@ -32,11 +32,15 @@ async function main() {
     only: arg('only'),
     skipExisting: Boolean(arg('skip-existing')),
   }
-  if (!options.skipMedia && !options.uploads && !options.mediaUrl) {
+  if (options.only !== 'site' && !options.skipMedia && !options.uploads && !options.mediaUrl) {
     console.error('Pass --uploads <wp-content/uploads folder>, --media-url <https://.../wp-content/uploads> or --skip-media')
     process.exit(1)
   }
   const payload = await getPayload({ config })
+  if (options.only === 'site') {
+    payload.logger.info((await seedSite(payload, options.content)).message)
+    process.exit(0)
+  }
   const result = await runImport(payload, options)
   payload.logger.info(result.message)
   process.exit(0)

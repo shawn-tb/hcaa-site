@@ -1,33 +1,77 @@
-import { getCachedGlobal } from '@/utilities/getGlobals'
+import configPromise from '@payload-config'
+import Image from 'next/image'
 import Link from 'next/link'
+import { getPayload } from 'payload'
 import React from 'react'
 
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
-import { CMSLink } from '@/components/Link'
-import { Logo } from '@/components/Logo/Logo'
-
-import { localePath, type Locale } from '@/i18n/config'
+import type { Media } from '@/payload-types'
+import { postPath, type Locale } from '@/i18n/config'
+import { getCachedGlobal } from '@/utilities/getGlobals'
+import { linkHref, newTabProps } from '@/components/site/linkHref'
+import { formatPostDate } from '@/components/site/formatDate'
 
 export async function Footer({ locale }: { locale: Locale }) {
-  const footerData = await getCachedGlobal('footer', 1)()
-
-  const navItems = footerData?.navItems || []
+  const footer = await getCachedGlobal('footer', 1, locale)()
+  const payload = await getPayload({ config: configPromise })
+  const latest = await payload.find({
+    collection: 'posts',
+    locale,
+    fallbackLocale: false,
+    limit: 3,
+    depth: 1,
+    sort: '-publishedAt',
+    overrideAccess: false,
+    where: { languages: { contains: locale } },
+    select: { title: true, slug: true, publishedAt: true, heroImage: true },
+  })
 
   return (
-    <footer className="mt-auto border-t border-border bg-black dark:bg-card text-white">
-      <div className="container py-8 gap-8 flex flex-col md:flex-row md:justify-between">
-        <Link className="flex items-center" href={localePath(locale, '/')}>
-          <Logo />
-        </Link>
-
-        <div className="flex flex-col-reverse items-start md:flex-row gap-4 md:items-center">
-          <ThemeSelector />
-          <nav className="flex flex-col md:flex-row gap-4">
-            {navItems.map(({ link }, i) => {
-              return <CMSLink className="text-white" key={i} {...link} />
+    <footer className="site-footer">
+      <div className="site-container site-footer__grid">
+        <section>
+          <h3 className="site-footer__title">{footer?.addressTitle}</h3>
+          <p className="site-footer__address">{footer?.address}</p>
+        </section>
+        <section>
+          <h3 className="site-footer__title">{footer?.linksTitle}</h3>
+          <ul className="site-footer__links">
+            {(footer?.navItems || []).map((item, i) => {
+              const href = linkHref(item.link, locale)
+              return href ? (
+                <li key={item.id || i}>
+                  <Link href={href} {...newTabProps(item.link)}>
+                    {item.link?.label}
+                  </Link>
+                </li>
+              ) : null
             })}
-          </nav>
-        </div>
+          </ul>
+        </section>
+        <section>
+          <h3 className="site-footer__title">{footer?.newsTitle}</h3>
+          <ul className="site-footer__news">
+            {latest.docs.map((post) => {
+              const img = post.heroImage && typeof post.heroImage === 'object' ? (post.heroImage as Media) : null
+              const thumb = img?.sizes?.thumbnail?.url || img?.url
+              return (
+                <li key={post.id}>
+                  <Link href={postPath(locale, post.slug || '')}>
+                    <span className="site-footer__thumb">
+                      {thumb ? <Image alt="" height={36} src={thumb} width={36} /> : <Image alt="" height={36} src="/hcaa-logo.png" width={36} />}
+                    </span>
+                    <span>
+                      <strong>{post.title}</strong>
+                      <time dateTime={post.publishedAt || undefined}>{formatPostDate(post.publishedAt, locale, true)}</time>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      </div>
+      <div className="site-socket">
+        <div className="site-container">{footer?.copyright}</div>
       </div>
     </footer>
   )

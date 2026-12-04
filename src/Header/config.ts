@@ -11,13 +11,21 @@ export const Header: GlobalConfig = {
   fields: [
     {
       name: 'navItems',
+      label: 'Main menu',
       type: 'array',
+      // Each language has its own menu (labels and links differ)
+      localized: true,
       fields: [
-        link({
-          appearances: false,
-        }),
+        link({ appearances: false }),
+        {
+          name: 'subItems',
+          label: 'Dropdown items',
+          type: 'array',
+          fields: [link({ appearances: false })],
+          admin: { initCollapsed: true },
+        },
       ],
-      maxRows: 6,
+      maxRows: 12,
       admin: {
         initCollapsed: true,
         components: {

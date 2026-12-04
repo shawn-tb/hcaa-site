@@ -12,21 +12,21 @@ import type { Locale } from '@/i18n/config'
  */
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname() || '/'
-  const href =
-    locale === 'zh'
-      ? pathname.replace(/^\/zh(?=\/|$)/, '') || '/'
-      : pathname === '/'
-        ? '/zh'
-        : `/zh${pathname}`
+  const enPath = locale === 'zh' ? pathname.replace(/^\/zh(?=\/|$)/, '') || '/' : pathname
+  const zhPath = locale === 'zh' ? pathname : pathname === '/' ? '/zh' : `/zh${pathname}`
 
   return (
-    <Link
-      className="text-sm font-medium underline-offset-4 hover:underline"
-      href={href}
-      hrefLang={locale === 'zh' ? 'en' : 'zh-Hans'}
-      lang={locale === 'zh' ? 'en' : 'zh-Hans'}
-    >
-      {locale === 'zh' ? 'English' : '中文'}
-    </Link>
+    <ul className="site-lang">
+      <li>
+        <Link aria-current={locale === 'en' ? 'true' : undefined} href={enPath} hrefLang="en" lang="en">
+          English
+        </Link>
+      </li>
+      <li>
+        <Link aria-current={locale === 'zh' ? 'true' : undefined} href={zhPath} hrefLang="zh-Hans" lang="zh-Hans">
+          简体中文
+        </Link>
+      </li>
+    </ul>
   )
 }

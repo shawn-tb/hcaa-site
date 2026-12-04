@@ -1,12 +1,17 @@
 import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
+import type { Locale } from '@/i18n/config'
 
 import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { HeroBannerBlock } from '@/blocks/HeroBanner/Component'
+import { CtaBandBlock } from '@/blocks/CtaBand/Component'
+import { FeatureCardsBlock } from '@/blocks/FeatureCards/Component'
+import { LatestNewsBlock } from '@/blocks/LatestNews/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -14,38 +19,37 @@ const blockComponents = {
   cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  heroBanner: HeroBannerBlock,
+  ctaBand: CtaBandBlock,
+  featureCards: FeatureCardsBlock,
+  latestNews: LatestNewsBlock,
 }
+
+// Full-width blocks draw their own sections; the rest sit in the page's content column
+const fullWidth = new Set(['heroBanner', 'ctaBand', 'featureCards', 'latestNews'])
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]
-}> = (props) => {
-  const { blocks } = props
-
-  const hasBlocks = blocks && Array.isArray(blocks) && blocks.length > 0
-
-  if (hasBlocks) {
-    return (
-      <Fragment>
-        {blocks.map((block, index) => {
-          const { blockType } = block
-
-          if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
-
-            if (Block) {
-              return (
-                <div className="my-16" key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} disableInnerContainer />
-                </div>
-              )
-            }
-          }
-          return null
-        })}
-      </Fragment>
-    )
-  }
-
-  return null
+  locale: Locale
+}> = ({ blocks, locale }) => {
+  if (!blocks?.length) return null
+  return (
+    <Fragment>
+      {blocks.map((block, index) => {
+        const { blockType } = block
+        if (!blockType || !(blockType in blockComponents)) return null
+        const Block = blockComponents[blockType as keyof typeof blockComponents]
+        if (fullWidth.has(blockType)) {
+          // @ts-expect-error each block receives its own props plus locale
+          return <Block key={index} {...block} locale={locale} />
+        }
+        return (
+          <div className="page-block" key={index}>
+            {/* @ts-expect-error there may be some mismatch between the expected types here */}
+            <Block {...block} disableInnerContainer locale={locale} />
+          </div>
+        )
+      })}
+    </Fragment>
+  )
 }

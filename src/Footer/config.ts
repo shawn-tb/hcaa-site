@@ -10,20 +10,38 @@ export const Footer: GlobalConfig = {
   },
   fields: [
     {
-      name: 'navItems',
-      type: 'array',
+      type: 'row',
       fields: [
-        link({
-          appearances: false,
-        }),
+        { name: 'addressTitle', type: 'text', localized: true, defaultValue: 'Address' },
+        { name: 'linksTitle', type: 'text', localized: true, defaultValue: 'Other Links' },
+        { name: 'newsTitle', type: 'text', localized: true, defaultValue: 'Latest News' },
       ],
-      maxRows: 6,
+    },
+    {
+      name: 'address',
+      type: 'textarea',
+      localized: true,
+      defaultValue: '681 Bukit Timah Road #02-01\nSingapore 269782',
+    },
+    {
+      name: 'navItems',
+      label: 'Other links',
+      type: 'array',
+      localized: true,
+      fields: [link({ appearances: false })],
+      maxRows: 10,
       admin: {
         initCollapsed: true,
         components: {
           RowLabel: '@/Footer/RowLabel#RowLabel',
         },
       },
+    },
+    {
+      name: 'copyright',
+      type: 'text',
+      localized: true,
+      defaultValue: '© Copyright - Hwa Chong Alumni Association',
     },
   ],
   hooks: {

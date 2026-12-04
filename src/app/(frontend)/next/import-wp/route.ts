@@ -2,7 +2,7 @@ import path from 'path'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
-import { runImport } from '@/migration/wpImport'
+import { runImport, seedSite } from '@/migration/wpImport'
 
 // Long-running batch job: each call works for up to ~11 minutes, then stops
 // cleanly. Call again until the response says done: true. Already-imported
@@ -18,6 +18,9 @@ export async function POST(req: Request): Promise<Response> {
 
   const url = new URL(req.url)
   const payload = await getPayload({ config })
+  if (url.searchParams.get('only') === 'site') {
+    return Response.json(await seedSite(payload, path.join(process.cwd(), 'content-export')))
+  }
   const result = await runImport(payload, {
     content: path.join(process.cwd(), 'content-export'),
     mediaUrl: url.searchParams.get('mediaUrl') || 'https://www.hcalumni.sg/wp-content/uploads',

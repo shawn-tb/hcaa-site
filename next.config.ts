@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      { pathname: '/hcaa-logo.png' },
     ],
     qualities: [100],
     remotePatterns: [

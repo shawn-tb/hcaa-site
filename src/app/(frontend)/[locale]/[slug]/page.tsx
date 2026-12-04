@@ -14,6 +14,7 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PostView } from '@/components/PostView'
+import { TitleBar } from '@/components/site/TitleBar'
 import { isLocale, localePath, locales, postPath, type Locale } from '@/i18n/config'
 
 export async function generateStaticParams() {
@@ -61,13 +62,17 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   if (page) {
     const { hero, layout } = page
+    const isHome = decodedSlug === 'home'
     return (
-      <article className="pt-16 pb-24">
+      <article className={isHome ? 'page page--home' : 'page'}>
         <PageClient />
         <PayloadRedirects disableNotFound url={url} />
         {draft && <LivePreviewListener />}
-        <RenderHero {...hero} />
-        <RenderBlocks blocks={layout} />
+        {!isHome && <TitleBar locale={locale} title={page.title || ''} />}
+        {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
+        <div className={isHome ? undefined : 'site-container page__body'}>
+          <RenderBlocks blocks={layout} locale={locale} />
+        </div>
       </article>
     )
   }
