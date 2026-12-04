@@ -1,0 +1,572 @@
+[
+ {
+  "from": "/about/council",
+  "to": "/about/council-2021-2024",
+  "type": 301
+ },
+ {
+  "from": "/about/council-2",
+  "to": "/about/council-2024-2027",
+  "type": 301
+ },
+ {
+  "from": "/关于我们/council-2",
+  "to": "/关于我们/council-2024-2027",
+  "type": 301
+ },
+ {
+  "from": "/关于我们/council-2024-2027",
+  "to": "/关于我们/理事会-2024-2027",
+  "type": 301
+ },
+ {
+  "from": "/新理事会就职典礼报道",
+  "to": "/2024-2027年度校友会理事会就职",
+  "type": 301
+ },
+ {
+  "from": "/李白彬校长谈自强不息的华中精神与教育创新",
+  "to": "/李白彬校长谈自强不息的华中精神与教育创新-2",
+  "type": 301
+ },
+ {
+  "from": "/hcaa-sponsorship-awards",
+  "to": "/hwa-chong-foundation-sponsorship-and-awards",
+  "type": 301
+ },
+ {
+  "from": "/华中校友会可发放的奖项与赞助金",
+  "to": "/华中基金会可发放的奖项与赞助金",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2-2",
+  "to": "/zh/posts/《华岭》19期已出版-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版-2-2",
+  "to": "/posts/《华岭》19期已出版-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》19期已出版",
+  "to": "/zh/posts/《华岭》19期已出版-2",
+  "type": 301
+ },
+ {
+  "from": "/22nd-edition-of-hua-ling-2-2",
+  "to": "/posts/22nd-edition-of-hua-ling-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/22nd-edition-of-hua-ling-2-2",
+  "to": "/zh/posts/《华岭》19期已出版",
+  "type": 301
+ },
+ {
+  "from": "/22nd-edition-of-hua-ling-2",
+  "to": "/zh/posts/22nd-edition-of-hua-ling-2-2",
+  "type": 301
+ },
+ {
+  "from": "/22nd-edition-of-hua-ling",
+  "to": "/posts/22nd-edition-of-hua-ling-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2-2-2-3",
+  "to": "/zh/posts/30th-edition-of-hua-ling-2-2-2-3-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2-2-2",
+  "to": "/zh/posts/30th-edition-of-hua-ling-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2-2-2",
+  "to": "/zh/posts/30th-edition-of-hua-ling-2-2-2-3",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2-2",
+  "to": "/zh/posts/30th-edition-of-hua-ling-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2-2-2",
+  "to": "/posts/30th-edition-of-hua-ling-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling-2",
+  "to": "/posts/30th-edition-of-hua-ling-2-2",
+  "type": 301
+ },
+ {
+  "from": "/30th-edition-of-hua-ling",
+  "to": "/zh/posts/30th-edition-of-hua-ling-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2-2-2-2-2",
+  "to": "/zh/posts/37th-edition-of-hua-ling-2-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2-2-2-2",
+  "to": "/posts/37th-edition-of-hua-ling-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2-2-2",
+  "to": "/zh/posts/37th-edition-of-hua-ling-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2-2",
+  "to": "/zh/posts/37th-edition-of-hua-ling-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2-2",
+  "to": "/posts/34th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2",
+  "to": "/posts/37th-edition-of-hua-ling-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling-2-2",
+  "to": "/zh/posts/37th-edition-of-hua-ling-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/37th-edition-of-hua-ling",
+  "to": "/zh/posts/37th-edition-of-hua-ling-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版-2-2-2-2-2",
+  "to": "/posts/《华岭》43期已出版-2-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版-2-2-2-2",
+  "to": "/zh/posts/《华岭》43期已出版-2-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版-2-2",
+  "to": "/posts/《华岭》43期已出版-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版-2-2-2",
+  "to": "/zh/posts/《华岭》43期已出版-2-2-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版-2",
+  "to": "/zh/posts/《华岭》43期已出版-2-2",
+  "type": 301
+ },
+ {
+  "from": "/《华岭》43期已出版",
+  "to": "/posts/《华岭》43期已出版-2",
+  "type": 301
+ },
+ {
+  "from": "/44th-edition-of-hua-ling",
+  "to": "/posts/44th-edition-of-hua-ling-2",
+  "type": 301
+ },
+ {
+  "from": "/46期华岭已经出版",
+  "to": "/posts/46th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/48期华岭已经出版",
+  "to": "/posts/48th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/50期华岭已经出版",
+  "to": "/posts/50th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/51期华岭已经出版",
+  "to": "/posts/51st-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/52期华岭已经出版",
+  "to": "/posts/52nd-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/53期华岭已经出版",
+  "to": "/posts/53rd-edition-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/54期华岭已经出版",
+  "to": "/posts/54th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/55期华岭已经出版",
+  "to": "/posts/55th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/56期华岭已经出版",
+  "to": "/posts/56th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/57期华岭已经出版",
+  "to": "/posts/57th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/58期华岭已经出版",
+  "to": "/posts/58th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/59期华岭已经出版",
+  "to": "/posts/59th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/60期华岭已经出版",
+  "to": "/posts/60th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/61期华岭已经出版",
+  "to": "/posts/61st-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/62期华岭已经出版",
+  "to": "/posts/62nd-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/63期华岭已经出版",
+  "to": "/posts/63rd-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/volleyball",
+  "type": 301
+ },
+ {
+  "from": "/64期华岭已经出版",
+  "to": "/posts/64th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/taiji-class",
+  "type": 301
+ },
+ {
+  "from": "/taiji-class",
+  "to": "/zh/posts/太极班",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/table-tennis",
+  "type": 301
+ },
+ {
+  "from": "/乒乓球",
+  "to": "/zh/posts/乒乓组",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/soccer",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/saturday-calligraphy-group",
+  "type": 301
+ },
+ {
+  "from": "/calligraphy",
+  "to": "/posts/saturday-calligraphy-group",
+  "type": 301
+ },
+ {
+  "from": "/han-mo-yuan-calligraphy-group",
+  "to": "/posts/saturday-calligraphy-group",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/qigong",
+  "type": 301
+ },
+ {
+  "from": "/qi-gong",
+  "to": "/posts/qigong",
+  "type": 301
+ },
+ {
+  "from": "/气功",
+  "to": "/zh/posts/回春功",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/netball",
+  "type": 301
+ },
+ {
+  "from": "/badminton",
+  "to": "/posts/netball",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/karaoke",
+  "type": 301
+ },
+ {
+  "from": "/卡拉ok",
+  "to": "/zh/posts/卡拉ok班",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/hwa-chong-voices",
+  "type": 301
+ },
+ {
+  "from": "/hwa-chong-voices",
+  "to": "/zh/posts/华中之声合唱团",
+  "type": 301
+ },
+ {
+  "from": "/traditional-artistic-musical-class",
+  "to": "/zh/posts/民歌与艺术歌曲班",
+  "type": 301
+ },
+ {
+  "from": "/traditional-and-artistic-musical-class",
+  "to": "/zh/posts/民歌与艺术歌曲班",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/choir",
+  "type": 301
+ },
+ {
+  "from": "/chior",
+  "to": "/posts/choir",
+  "type": 301
+ },
+ {
+  "from": "/唱诗班",
+  "to": "/zh/posts/合唱团",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/chinese-calligraphy-class",
+  "type": 301
+ },
+ {
+  "from": "/chinese-calligraphy",
+  "to": "/posts/chinese-calligraphy-class",
+  "type": 301
+ },
+ {
+  "from": "/中国书法",
+  "to": "/zh/posts/书法班",
+  "type": 301
+ },
+ {
+  "from": "/书法组",
+  "to": "/zh/posts/书法班",
+  "type": 301
+ },
+ {
+  "from": "/test",
+  "to": "/posts/gate-3-metal-turnstile-installation-notice",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/han-mo-yuan-calligraphy-group",
+  "type": 301
+ },
+ {
+  "from": "/calligraphy",
+  "to": "/posts/han-mo-yuan-calligraphy-group",
+  "type": 301
+ },
+ {
+  "from": "/书法",
+  "to": "/zh/posts/翰墨缘-书法组",
+  "type": 301
+ },
+ {
+  "from": "/65期华岭已经出版",
+  "to": "/posts/65th-edition-of-hua-ling",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/basketball",
+  "type": 301
+ },
+ {
+  "from": "/篮球",
+  "to": "/zh/posts/篮球队",
+  "type": 301
+ },
+ {
+  "from": "/a-proper-perspective-on-thanksgiving",
+  "to": "/posts/badminton",
+  "type": 301
+ },
+ {
+  "from": "/羽毛球",
+  "to": "/zh/posts/羽球队",
+  "type": 301
+ },
+ {
+  "from": "/hello-world-2",
+  "to": "/posts/closure-of-the-pool",
+  "type": 301
+ },
+ {
+  "from": "/a-nice-entry",
+  "to": "/posts/closure-of-the-pool",
+  "type": 301
+ },
+ {
+  "from": "/67th-edition-of-hua-ling",
+  "to": "/zh/posts/67期华岭已经出版",
+  "type": 301
+ },
+ {
+  "from": "/hwa-chong-distinguished-artists-centennial-collection",
+  "to": "/posts/hwa-chong-distinguished-artists-centennial-collection-exhibition",
+  "type": 301
+ },
+ {
+  "from": "/agm-2021",
+  "to": "/posts/council-investiture-2021",
+  "type": 301
+ },
+ {
+  "from": "/新理事会就职典礼报道",
+  "to": "/posts/2024-2027年度校友会理事会就职",
+  "type": 301
+ }
+]

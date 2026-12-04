@@ -1,0 +1,57 @@
+[
+ {
+  "key": "cat-612",
+  "title": {
+   "en": "News",
+   "zh": "消息"
+  },
+  "slug": "news"
+ },
+ {
+  "key": "cat-624",
+  "title": {
+   "en": "Publications",
+   "zh": "刊物"
+  },
+  "slug": "publications"
+ },
+ {
+  "key": "cat-625",
+  "title": {
+   "en": "Activities",
+   "zh": "例常活动"
+  },
+  "slug": "activities"
+ },
+ {
+  "key": "cat-626",
+  "title": {
+   "en": "Arts",
+   "zh": "艺术"
+  },
+  "slug": "arts"
+ },
+ {
+  "key": "cat-627",
+  "title": {
+   "en": "Sports",
+   "zh": "体育"
+  },
+  "slug": "sports"
+ },
+ {
+  "key": "cat-1510",
+  "title": {
+   "en": "Events"
+  },
+  "slug": "events"
+ },
+ {
+  "key": "cat-1556",
+  "title": {
+   "en": "Photos",
+   "zh": "照片库"
+  },
+  "slug": "photos"
+ }
+]

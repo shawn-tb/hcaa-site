@@ -1,0 +1,35 @@
+{
+ "droppedShortcodes": {
+  "embed": 1,
+  "av_sidebar": 12,
+  "av_google_map": 2,
+  "gravityform": 6,
+  "av_codeblock": 4,
+  "av_magazine": 2,
+  "av_events_countdown": 1,
+  "av_blog": 8,
+  "av_animated_numbers": 1,
+  "woocommerce_cart": 2,
+  "woocommerce_checkout": 2,
+  "woocommerce_my_account": 2,
+  "tribe_events": 1
+ },
+ "unresolvedImages": [
+  [
+   "https://fonts.gstatic.com/s/e/notoemoji/16.0/1f947/72.png",
+   2
+  ],
+  [
+   "https://fonts.gstatic.com/s/e/notoemoji/16.0/1f948/72.png",
+   2
+  ],
+  [
+   "https://fonts.gstatic.com/s/e/notoemoji/16.0/1f949/72.png",
+   2
+  ],
+  [
+   "https://scontent.fsin6-1.fna.fbcdn.net/v/t1.0-9/83955163_801321057033439_2607187715816423424_n.jpg?_nc_cat=106&amp;_nc_e",
+   1
+  ]
+ ]
+}
