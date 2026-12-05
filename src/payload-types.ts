@@ -210,6 +210,8 @@ export interface Page {
     | PeopleBlock
     | ActivityListBlock
     | ContactBlock
+    | IssueArchiveBlock
+    | BookFeatureBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -255,6 +257,20 @@ export interface Post {
      */
     schedule?: string | null;
     venue?: string | null;
+  };
+  /**
+   * Only for issues of the Hua Ling newsletter. Shown in the Hua Ling archive on the Publications page.
+   */
+  issue?: {
+    /**
+     * Issue number, e.g. 79
+     */
+    number?: number | null;
+    /**
+     * The front page, shown in the archive. Portrait (A4) works best.
+     */
+    cover?: (number | null) | Media;
+    pdf?: (number | null) | Media;
   };
   content: {
     root: {
@@ -698,6 +714,56 @@ export interface ContactBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'contact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IssueArchiveBlock".
+ */
+export interface IssueArchiveBlock {
+  /**
+   * Lists every post that has a Hua Ling issue number, newest first.
+   */
+  intro?: string | null;
+  /**
+   * Optional article about the newsletter, linked under the introduction.
+   */
+  story?: (number | null) | Post;
+  related?:
+    | {
+        title: string;
+        text?: string | null;
+        image?: (number | null) | Media;
+        page: number | Page;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'issueArchive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookFeatureBlock".
+ */
+export interface BookFeatureBlock {
+  cover?: (number | null) | Media;
+  /**
+   * Blank lines start new paragraphs.
+   */
+  body?: string | null;
+  pdf?: (number | null) | Media;
+  buttonLabel?: string | null;
+  /**
+   * Optional closing line, e.g. who the note is from.
+   */
+  signoff?: string | null;
+  /**
+   * Chapter title pages, shown in a scrolling strip.
+   */
+  chapters?: (number | Media)[] | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'bookFeature';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1343,6 +1409,8 @@ export interface PagesSelect<T extends boolean = true> {
         people?: T | PeopleBlockSelect<T>;
         activityList?: T | ActivityListBlockSelect<T>;
         contact?: T | ContactBlockSelect<T>;
+        issueArchive?: T | IssueArchiveBlockSelect<T>;
+        bookFeature?: T | BookFeatureBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1523,6 +1591,39 @@ export interface ContactBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IssueArchiveBlock_select".
+ */
+export interface IssueArchiveBlockSelect<T extends boolean = true> {
+  intro?: T;
+  story?: T;
+  related?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        page?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BookFeatureBlock_select".
+ */
+export interface BookFeatureBlockSelect<T extends boolean = true> {
+  cover?: T;
+  body?: T;
+  pdf?: T;
+  buttonLabel?: T;
+  signoff?: T;
+  chapters?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
@@ -1617,6 +1718,13 @@ export interface PostsSelect<T extends boolean = true> {
     | {
         schedule?: T;
         venue?: T;
+      };
+  issue?:
+    | T
+    | {
+        number?: T;
+        cover?: T;
+        pdf?: T;
       };
   content?: T;
   relatedPosts?: T;

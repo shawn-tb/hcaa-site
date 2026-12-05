@@ -18,6 +18,7 @@ import { runImport, seedSite } from '../src/migration/wpImport'
 import { seedAbout, sharpenCouncilPhotos } from '../src/migration/aboutSection'
 import { seedActivities } from '../src/migration/activities'
 import { seedContact } from '../src/migration/contactPage'
+import { attachIssueCovers, importIssuePdfs, seedPublications } from '../src/migration/publications'
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`)
@@ -36,7 +37,7 @@ async function main() {
     only: arg('only'),
     skipExisting: Boolean(arg('skip-existing')),
   }
-  if (options.only !== 'site' && options.only !== 'about' && options.only !== 'activities' && options.only !== 'contact' && !options.skipMedia && !options.uploads && !options.mediaUrl) {
+  if (options.only !== 'site' && options.only !== 'about' && options.only !== 'activities' && options.only !== 'contact' && options.only !== 'publications' && !options.skipMedia && !options.uploads && !options.mediaUrl) {
     console.error('Pass --uploads <wp-content/uploads folder>, --media-url <https://.../wp-content/uploads> or --skip-media')
     process.exit(1)
   }
@@ -44,6 +45,12 @@ async function main() {
   if (options.only === 'about') {
     if (options.uploads) payload.logger.info(JSON.stringify(await sharpenCouncilPhotos(payload, options.uploads)))
     payload.logger.info((await seedAbout(payload)).message)
+    process.exit(0)
+  }
+  if (options.only === 'publications') {
+    if (options.uploads) payload.logger.info(JSON.stringify(await importIssuePdfs(payload, { source: options.uploads })))
+    payload.logger.info(JSON.stringify(await seedPublications(payload)))
+    payload.logger.info(JSON.stringify(await attachIssueCovers(payload)))
     process.exit(0)
   }
   if (options.only === 'contact') {

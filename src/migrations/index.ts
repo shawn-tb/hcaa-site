@@ -6,6 +6,8 @@ import * as migration_20261204_172703_about_blocks from './20261204_172703_about
 import * as migration_20261205_004406_council_profiles from './20261205_004406_council_profiles';
 import * as migration_20261205_055226_activities from './20261205_055226_activities';
 import * as migration_20261205_151015_contact_block from './20261205_151015_contact_block';
+import * as migration_20261205_153733_publications from './20261205_153733_publications';
+import * as migration_20261205_154625_issue_cover from './20261205_154625_issue_cover';
 
 export const migrations = [
   {
@@ -46,6 +48,16 @@ export const migrations = [
   {
     up: migration_20261205_151015_contact_block.up,
     down: migration_20261205_151015_contact_block.down,
-    name: '20261205_151015_contact_block'
+    name: '20261205_151015_contact_block',
+  },
+  {
+    up: migration_20261205_153733_publications.up,
+    down: migration_20261205_153733_publications.down,
+    name: '20261205_153733_publications',
+  },
+  {
+    up: migration_20261205_154625_issue_cover.up,
+    down: migration_20261205_154625_issue_cover.down,
+    name: '20261205_154625_issue_cover'
   },
 ];

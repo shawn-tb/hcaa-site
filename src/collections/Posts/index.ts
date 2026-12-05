@@ -101,6 +101,24 @@ export const Posts: CollectionConfig<'posts'> = {
               ],
             },
             {
+              name: 'issue',
+              label: 'Hua Ling issue',
+              type: 'group',
+              admin: {
+                description: 'Only for issues of the Hua Ling newsletter. Shown in the Hua Ling archive on the Publications page.',
+              },
+              fields: [
+                { name: 'number', type: 'number', min: 1, admin: { description: 'Issue number, e.g. 79' } },
+                {
+                  name: 'cover',
+                  type: 'upload',
+                  relationTo: 'media',
+                  admin: { description: 'The front page, shown in the archive. Portrait (A4) works best.' },
+                },
+                { name: 'pdf', label: 'PDF', type: 'upload', relationTo: 'media' },
+              ],
+            },
+            {
               name: 'content',
               type: 'richText',
               editor: lexicalEditor({

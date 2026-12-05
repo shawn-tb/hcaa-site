@@ -1725,6 +1725,392 @@ body.site {
   }
 }
 
+/* ------------------------------------------------------ publications */
+
+/* A Hua Ling cover, or a typeset stand-in when the cover wasn't kept */
+.issue-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  background: var(--hc-bg);
+  box-shadow: 0 1px 2px rgb(73 0 13 / 0.12), 0 6px 18px -8px rgb(73 0 13 / 0.35);
+
+  & img {
+    object-fit: cover;
+    object-position: top center;
+  }
+}
+.issue-cover--blank {
+  display: grid;
+  place-items: center;
+  background: var(--hc-maroon);
+  color: #fff;
+}
+.issue-cover__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  line-height: 1;
+}
+.issue-cover__name {
+  font-family: var(--hc-serif);
+  font-size: clamp(22px, 3.4vw, 34px);
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.15em;
+}
+.issue-cover__number {
+  padding-top: 0.4em;
+  border-top: 1px solid rgb(255 255 255 / 0.5);
+  font-family: var(--hc-serif);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-variant-numeric: lining-nums;
+}
+
+.issues {
+  padding-block: clamp(28px, 3.5vw, 44px) clamp(56px, 7vw, 88px);
+  background: #fff;
+
+  & .issues__head {
+    max-width: 52ch;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  & .issues__intro {
+    margin: 0 0 12px;
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.5;
+  }
+  & .issues__story {
+    color: var(--hc-red);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  & .issues__latest {
+    display: grid;
+    grid-template-columns: minmax(180px, 300px) 1fr;
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(56px, 7vw, 88px);
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--hc-bg);
+    border-top: 3px solid var(--hc-red);
+  }
+  & .issues__kicker {
+    margin: 0 0 6px;
+    color: var(--hc-red);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & .issues__latest-title {
+    margin: 0;
+    font-family: var(--hc-serif);
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.15;
+
+    & a {
+      color: var(--hc-heading);
+      text-decoration: none;
+    }
+    & a:hover {
+      color: var(--hc-red);
+    }
+  }
+  & .issues__decade + .issues__decade {
+    margin-top: 40px;
+  }
+  & .issues__decade-title {
+    margin: 0 0 18px;
+    color: var(--hc-meta);
+    font-family: var(--hc-serif);
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+  }
+  & .issues__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 28px clamp(14px, 1.8vw, 24px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .issues__tile {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+
+    & .issue-cover {
+      margin-bottom: 12px;
+    }
+  }
+  & .issues__tile-number {
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+  }
+  & .issues__tile:hover .issues__tile-number {
+    color: var(--hc-red);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  & .issues__tile-date {
+    color: var(--hc-meta);
+    font-size: 13px;
+  }
+  & .issues__related {
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+  & .issues__related-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  & .issues__related-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: 24px;
+    max-width: 720px;
+    color: inherit;
+    text-decoration: none;
+  }
+  & .issues__related-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--hc-bg);
+
+    & img {
+      object-fit: cover;
+    }
+  }
+  & .issues__related-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  & .issues__related-title {
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  & .issues__related-open {
+    margin-top: 4px;
+    color: var(--hc-red);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  & .issues__related-card:hover .issues__related-title {
+    color: var(--hc-red);
+  }
+}
+
+/* shared by the archive's latest issue and the issue page */
+.issues__date {
+  margin: 8px 0 20px;
+  color: var(--hc-meta);
+  font-size: 15px;
+}
+.issues__highlights {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.65;
+
+  & p {
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+  & ul,
+  & ol {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  & li + li {
+    margin-top: 6px;
+  }
+  & li::marker {
+    color: var(--hc-red);
+  }
+}
+.issues__read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 22px;
+  background: var(--hc-red);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.issues__read:hover {
+  background: var(--hc-maroon);
+}
+.issues__size {
+  margin-left: 0.35em;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.issue {
+  background: #fff;
+
+  & .issue__layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 320px) 1fr;
+    align-items: start;
+    gap: clamp(28px, 4vw, 56px);
+    padding-block: clamp(28px, 3.5vw, 44px) clamp(40px, 5vw, 64px);
+  }
+  & .issue__body .issues__date {
+    margin-top: 0;
+  }
+  & .issue__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 28px clamp(56px, 7vw, 88px);
+    border-top: 1px solid var(--hc-border);
+  }
+  & .issue__pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
+  }
+  & .issue__pager-link--next {
+    text-align: right;
+  }
+  & .issue__pager-label {
+    color: var(--hc-red);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & .issue__pager-title {
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  & .issue__pager-link:hover .issue__pager-title {
+    color: var(--hc-red);
+  }
+}
+
+/* the centennial book */
+.book {
+  padding-block: clamp(28px, 3.5vw, 44px) clamp(56px, 7vw, 88px);
+  background: #fff;
+
+  & .book__layout {
+    display: grid;
+    grid-template-columns: minmax(200px, 380px) 1fr;
+    align-items: start;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  & .book__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 10px 30px -12px rgb(73 0 13 / 0.45);
+  }
+  & .book__body {
+    max-width: 60ch;
+
+    & p {
+      margin: 0 0 18px;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+    & p:first-child {
+      color: var(--hc-heading);
+      font-family: var(--hc-serif);
+      font-size: clamp(19px, 2vw, 22px);
+      line-height: 1.55;
+    }
+  }
+  & .book__signoff {
+    color: var(--hc-meta);
+    text-align: right;
+  }
+  & .book__download {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 56px;
+    margin-top: 12px;
+    padding: 8px 24px;
+    background: var(--hc-red);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  & .book__download:hover {
+    background: var(--hc-maroon);
+  }
+  & .book__size {
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+  & .book__inside {
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+  & .book__chapters {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0 0 12px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--hc-red) transparent;
+
+    & li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+    & img {
+      display: block;
+      width: auto;
+      height: clamp(200px, 26vw, 300px);
+    }
+  }
+  & .book__chapters:focus-visible {
+    outline: 2px solid var(--hc-red);
+    outline-offset: 4px;
+  }
+}
+
+@media (width < 760px) {
+  .issues .issues__latest,
+  .issue .issue__layout,
+  .book .book__layout {
+    grid-template-columns: 1fr;
+  }
+  .issues .issues__latest-cover,
+  .issue .issue__cover,
+  .book .book__cover {
+    width: min(100%, 240px);
+  }
+  .issues .issues__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ------------------------------------------------------------- news list */
 
 .post-grid {

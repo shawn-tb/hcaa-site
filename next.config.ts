@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
   // The WordPress import route reads content-export/*.json at runtime
   outputFileTracingIncludes: {
     '/next/import-wp': ['./content-export/**/*.json'],
+    // Hua Ling covers, rendered from each issue's PDF, used by the publications seed
+    '/next/seed-publications': ['./src/migration/data/hualing-covers/*.jpg'],
   },
   serverExternalPackages: ['jsdom'],
   redirects,
