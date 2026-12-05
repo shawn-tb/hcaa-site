@@ -2,6 +2,7 @@ import fs from 'fs/promises'
 import path from 'path'
 import type { Payload } from 'payload'
 import sharp from 'sharp'
+import { BlobNotFoundError, head, put } from '@vercel/blob'
 
 import profiles from './data/council-profiles.json'
 
@@ -326,4 +327,67 @@ async function fetchOk(url: string) {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`${url} returned ${res.status}`)
   return res
+}
+
+/**
+ * Checks every council portrait (and its resized copies) in Vercel Blob and
+ * writes any missing file straight to Blob, rebuilt from the full-size
+ * original. Returns what was missing, for diagnosis.
+ */
+export async function restoreCouncilPortraits(
+  payload: Payload,
+  source = 'https://www.hcalumni.sg/wp-content/uploads',
+): Promise<{ checked: number; missing: string[]; restored: string[]; failed: string[] }> {
+  const token = process.env.BLOB_READ_WRITE_TOKEN
+  const base = 'https://gavd4tmrcfvfbahn.public.blob.vercel-storage.com'
+  const exists = async (name: string) => {
+    try {
+      await head(`${base}/${encodeURIComponent(name)}`, { token })
+      return true
+    } catch (err) {
+      if (err instanceof BlobNotFoundError) return false
+      throw err
+    }
+  }
+  const missing: string[] = []
+  const restored: string[] = []
+  const failed: string[] = []
+  let checked = 0
+  for (const [photoFile] of COUNCIL) {
+    const original = profileOf(photoFile)?.original
+    if (!original) continue
+    try {
+      const doc = (await payload.find({ collection: 'media', where: { wpFile: { equals: photoFile } }, limit: 1, depth: 0 })).docs[0]
+      if (!doc?.filename) throw new Error('media record not found')
+      const files: { name: string; width: number; height: number }[] = [
+        { name: doc.filename, width: doc.width || 800, height: doc.height || 1200 },
+        ...Object.values(doc.sizes || {}).flatMap((s) =>
+          s && typeof s === 'object' && 'filename' in s && s.filename && s.width && s.height
+            ? [{ name: s.filename as string, width: s.width as number, height: s.height as number }]
+            : [],
+        ),
+      ]
+      const absent = []
+      for (const f of files) {
+        checked++
+        if (!(await exists(f.name))) absent.push(f)
+      }
+      if (!absent.length) continue
+      missing.push(...absent.map((f) => f.name))
+      const input = Buffer.from(await (await fetchOk(`${source}/${original.file}`)).arrayBuffer())
+      const [left, top, width, height] = original.box
+      const master = await sharp(input).extract({ left, top, width, height }).resize(800, 1200, { fit: 'cover' }).toBuffer()
+      for (const f of absent) {
+        const data = await sharp(master)
+          .resize(f.width, f.height, { fit: 'cover', position: 'centre' })
+          .jpeg({ quality: 86, mozjpeg: true })
+          .toBuffer()
+        await put(f.name, data, { access: 'public', token, addRandomSuffix: false, allowOverwrite: true, contentType: 'image/jpeg' })
+        restored.push(f.name)
+      }
+    } catch (err) {
+      failed.push(`${photoFile}: ${(err as Error).message}`)
+    }
+  }
+  return { checked, missing, restored, failed }
 }
