@@ -1268,9 +1268,9 @@ body.site {
 .people--timeline {
   & .people__lead {
     display: grid;
-    grid-template-columns: minmax(180px, 280px) 1fr;
-    align-items: end;
-    gap: clamp(24px, 4vw, 56px);
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+    gap: clamp(20px, 3vw, 36px);
     margin-bottom: clamp(48px, 7vw, 88px);
     padding: clamp(24px, 3vw, 36px);
     background: var(--hc-bg);
@@ -1290,7 +1290,6 @@ body.site {
     }
   }
   & .people__lead-body {
-    padding-bottom: 8px;
 
     & p {
       margin: 0;
@@ -1302,7 +1301,7 @@ body.site {
       font-weight: 600;
     }
     & .people__name {
-      font-size: clamp(32px, 4.5vw, 52px);
+      font-size: clamp(28px, 3.5vw, 40px);
       line-height: 1.1;
     }
     & .people__alt {
@@ -1312,7 +1311,7 @@ body.site {
       font-size: clamp(20px, 2.4vw, 26px);
     }
     & .people__role {
-      margin-top: 20px;
+      margin-top: 12px;
       font-size: 15px;
     }
   }
@@ -1351,11 +1350,7 @@ body.site {
 
 @media (width < 700px) {
   .people--timeline .people__lead {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-  .people--timeline .people__lead-photo {
-    width: min(100%, 220px);
+    grid-template-columns: 84px 1fr;
   }
   .people--timeline .people__roll {
     grid-template-columns: repeat(2, 1fr);

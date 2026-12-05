@@ -49,7 +49,7 @@ function Roll({ people, locale }: { people: Person[]; locale: 'en' | 'zh' }) {
       <div className={photo?.url ? 'people__lead' : 'people__lead people__lead--plain'}>
         {photo?.url && (
           <div className="people__lead-photo">
-            <Image alt="" fill sizes="(max-width: 700px) 60vw, 300px" src={photo.url} />
+            <Image alt="" fill sizes="120px" src={photo.url} />
           </div>
         )}
         <div className="people__lead-body">
