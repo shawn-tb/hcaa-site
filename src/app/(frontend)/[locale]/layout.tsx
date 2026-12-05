@@ -36,7 +36,9 @@ export default async function RootLayout({
   return (
     <html data-theme="light" lang={htmlLang[locale]} suppressHydrationWarning>
       <head>
-        <link href="/hcaa-logo.png" rel="icon" type="image/png" />
+        <link href="/favicon.ico" rel="icon" sizes="any" />
+        <link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" />
       </head>
       <body className="site">
         <Providers>
