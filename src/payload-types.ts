@@ -208,6 +208,7 @@ export interface Page {
     | LatestNewsBlock
     | PillarsBlock
     | PeopleBlock
+    | ActivityListBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -244,6 +245,16 @@ export interface Post {
   id: number;
   title: string;
   heroImage?: (number | null) | Media;
+  /**
+   * Only for posts in the Activities category. Shown on the Activities page and beside the post.
+   */
+  activity?: {
+    /**
+     * One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM".
+     */
+    schedule?: string | null;
+    venue?: string | null;
+  };
   content: {
     root: {
       type: string;
@@ -623,6 +634,33 @@ export interface PeopleBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'people';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ActivityListBlock".
+ */
+export interface ActivityListBlock {
+  /**
+   * Short introduction above the activities.
+   */
+  intro?: string | null;
+  /**
+   * Each group lists the published posts in its category, A to Z.
+   */
+  groups?:
+    | {
+        title: string;
+        category: number | Category;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Closing line, e.g. who to email about joining. Email addresses become links.
+   */
+  contact?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'activityList';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1266,6 +1304,7 @@ export interface PagesSelect<T extends boolean = true> {
         latestNews?: T | LatestNewsBlockSelect<T>;
         pillars?: T | PillarsBlockSelect<T>;
         people?: T | PeopleBlockSelect<T>;
+        activityList?: T | ActivityListBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1403,6 +1442,23 @@ export interface PeopleBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ActivityListBlock_select".
+ */
+export interface ActivityListBlockSelect<T extends boolean = true> {
+  intro?: T;
+  groups?:
+    | T
+    | {
+        title?: T;
+        category?: T;
+        id?: T;
+      };
+  contact?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
@@ -1492,6 +1548,12 @@ export interface FormBlockSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
+  activity?:
+    | T
+    | {
+        schedule?: T;
+        venue?: T;
+      };
   content?: T;
   relatedPosts?: T;
   categories?: T;

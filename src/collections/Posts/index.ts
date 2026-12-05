@@ -84,6 +84,23 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'media',
             },
             {
+              name: 'activity',
+              label: 'Activity details',
+              type: 'group',
+              admin: {
+                description: 'Only for posts in the Activities category. Shown on the Activities page and beside the post.',
+              },
+              fields: [
+                {
+                  name: 'schedule',
+                  type: 'textarea',
+                  localized: true,
+                  admin: { description: 'One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM".' },
+                },
+                { name: 'venue', type: 'text', localized: true },
+              ],
+            },
+            {
               name: 'content',
               type: 'richText',
               editor: lexicalEditor({

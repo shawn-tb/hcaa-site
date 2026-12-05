@@ -21,6 +21,6 @@ export async function getRedirects(depth = 1) {
  * Cache all redirects together to avoid multiple fetches.
  */
 export const getCachedRedirects = () =>
-  unstable_cache(async () => getRedirects(), ['redirects'], {
+  unstable_cache(async () => getRedirects(), ['redirects', 'v2'], {
     tags: ['redirects'],
   })

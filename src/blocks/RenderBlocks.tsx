@@ -14,6 +14,7 @@ import { FeatureCardsBlock } from '@/blocks/FeatureCards/Component'
 import { LatestNewsBlock } from '@/blocks/LatestNews/Component'
 import { PillarsBlock } from '@/blocks/Pillars/Component'
 import { PeopleBlock } from '@/blocks/People/Component'
+import { ActivityListBlock } from '@/blocks/ActivityList/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -27,10 +28,11 @@ const blockComponents = {
   latestNews: LatestNewsBlock,
   pillars: PillarsBlock,
   people: PeopleBlock,
+  activityList: ActivityListBlock,
 }
 
 // Full-width blocks draw their own sections; the rest sit in the page's content column
-export const fullWidth = new Set<string>(['heroBanner', 'ctaBand', 'featureCards', 'latestNews', 'pillars', 'people'])
+export const fullWidth = new Set<string>(['heroBanner', 'ctaBand', 'featureCards', 'latestNews', 'pillars', 'people', 'activityList'])
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]

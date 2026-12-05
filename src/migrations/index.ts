@@ -4,6 +4,7 @@ import * as migration_20261204_091824_enfold_design from './20261204_091824_enfo
 import * as migration_20261204_143350_hero_text from './20261204_143350_hero_text';
 import * as migration_20261204_172703_about_blocks from './20261204_172703_about_blocks';
 import * as migration_20261205_004406_council_profiles from './20261205_004406_council_profiles';
+import * as migration_20261205_055226_activities from './20261205_055226_activities';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261205_004406_council_profiles.up,
     down: migration_20261205_004406_council_profiles.down,
-    name: '20261205_004406_council_profiles'
+    name: '20261205_004406_council_profiles',
+  },
+  {
+    up: migration_20261205_055226_activities.up,
+    down: migration_20261205_055226_activities.down,
+    name: '20261205_055226_activities'
   },
 ];

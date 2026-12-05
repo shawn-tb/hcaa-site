@@ -10,6 +10,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks, fullWidth } from '@/blocks/RenderBlocks'
 import { getSection } from '@/components/site/SectionNav'
+import { ActivityView, isActivity } from '@/components/Activity/ActivityView'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -93,7 +94,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       <>
         <PayloadRedirects disableNotFound url={url} />
         {draft && <LivePreviewListener />}
-        <PostView post={post} locale={locale} />
+        {isActivity(post) ? <ActivityView locale={locale} post={post} /> : <PostView locale={locale} post={post} />}
       </>
     )
   }

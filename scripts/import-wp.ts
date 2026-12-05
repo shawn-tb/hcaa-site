@@ -4,6 +4,7 @@
  *   pnpm import:wp --uploads "C:\\path\\to\\public_html\\wp-content\\uploads"
  *   pnpm import:wp --media-url https://www.hcalumni.sg/wp-content/uploads
  *   pnpm import:wp --skip-media --limit 20        (quick dry run without images)
+ *   pnpm import:wp --only activities --uploads <folder>   (Activities page, schedules, banners)
  *
  * Safe to re-run: categories, media, posts and pages are matched on their
  * WordPress ids/paths and updated instead of duplicated.
@@ -15,6 +16,7 @@ import { getPayload } from 'payload'
 import config from '../src/payload.config'
 import { runImport, seedSite } from '../src/migration/wpImport'
 import { seedAbout, sharpenCouncilPhotos } from '../src/migration/aboutSection'
+import { seedActivities } from '../src/migration/activities'
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`)
@@ -33,7 +35,7 @@ async function main() {
     only: arg('only'),
     skipExisting: Boolean(arg('skip-existing')),
   }
-  if (options.only !== 'site' && options.only !== 'about' && !options.skipMedia && !options.uploads && !options.mediaUrl) {
+  if (options.only !== 'site' && options.only !== 'about' && options.only !== 'activities' && !options.skipMedia && !options.uploads && !options.mediaUrl) {
     console.error('Pass --uploads <wp-content/uploads folder>, --media-url <https://.../wp-content/uploads> or --skip-media')
     process.exit(1)
   }
@@ -41,6 +43,10 @@ async function main() {
   if (options.only === 'about') {
     if (options.uploads) payload.logger.info(JSON.stringify(await sharpenCouncilPhotos(payload, options.uploads)))
     payload.logger.info((await seedAbout(payload)).message)
+    process.exit(0)
+  }
+  if (options.only === 'activities') {
+    payload.logger.info(JSON.stringify(await seedActivities(payload, options.uploads || options.mediaUrl)))
     process.exit(0)
   }
   if (options.only === 'site') {
