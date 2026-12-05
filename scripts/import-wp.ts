@@ -14,7 +14,7 @@ import { getPayload } from 'payload'
 
 import config from '../src/payload.config'
 import { runImport, seedSite } from '../src/migration/wpImport'
-import { seedAbout } from '../src/migration/aboutSection'
+import { seedAbout, sharpenCouncilPhotos } from '../src/migration/aboutSection'
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`)
@@ -39,6 +39,7 @@ async function main() {
   }
   const payload = await getPayload({ config })
   if (options.only === 'about') {
+    if (options.uploads) payload.logger.info(JSON.stringify(await sharpenCouncilPhotos(payload, options.uploads)))
     payload.logger.info((await seedAbout(payload)).message)
     process.exit(0)
   }

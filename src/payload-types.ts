@@ -606,6 +606,14 @@ export interface PeopleBlock {
               role?: string | null;
               detail?: string | null;
               photo?: (number | null) | Media;
+              /**
+               * Schools and years, one per line. Shown in the profile.
+               */
+              schools?: string | null;
+              /**
+               * Write-up shown when the portrait is opened. Leave a blank line between paragraphs.
+               */
+              bio?: string | null;
               id?: string | null;
             }[]
           | null;
@@ -1384,6 +1392,8 @@ export interface PeopleBlockSelect<T extends boolean = true> {
               role?: T;
               detail?: T;
               photo?: T;
+              schools?: T;
+              bio?: T;
               id?: T;
             };
         id?: T;

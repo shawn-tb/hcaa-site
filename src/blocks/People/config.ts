@@ -50,6 +50,19 @@ export const People: Block = {
               ],
             },
             { name: 'photo', type: 'upload', relationTo: 'media' },
+            {
+              name: 'schools',
+              type: 'textarea',
+              admin: { description: 'Schools and years, one per line. Shown in the profile.' },
+            },
+            {
+              name: 'bio',
+              label: 'Profile',
+              type: 'textarea',
+              admin: {
+                description: 'Write-up shown when the portrait is opened. Leave a blank line between paragraphs.',
+              },
+            },
           ],
         },
       ],

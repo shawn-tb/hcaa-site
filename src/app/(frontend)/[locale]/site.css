@@ -1028,6 +1028,7 @@ body.site {
   }
   & .people__photo {
     position: relative;
+    display: block;
     aspect-ratio: 2 / 3;
     max-width: 176px;
     margin-bottom: 14px;
@@ -1052,6 +1053,187 @@ body.site {
   }
   & .people__name {
     font-size: 17px;
+  }
+}
+
+/* clickable portrait cards that open a profile */
+.people {
+  & .people__open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    & .people__photo img {
+      transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    &:hover .people__photo img {
+      scale: 1.04;
+    }
+    &:hover .people__name {
+      color: var(--hc-red);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--hc-primary);
+      outline-offset: 6px;
+    }
+  }
+  & .people__more {
+    display: inline-block;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid currentColor;
+    color: var(--hc-red);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/* ------------------------------------------------------- profile panel */
+
+.profile {
+  width: min(920px, calc(100vw - 32px));
+  max-height: min(760px, calc(100dvh - 48px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-top: 3px solid var(--hc-red);
+  background: #fff;
+  color: var(--hc-text);
+  box-shadow: 0 24px 64px rgb(73 0 13 / 0.28);
+  overflow: hidden;
+
+  &::backdrop {
+    background: rgb(73 0 13 / 0.45);
+  }
+
+  & .profile__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: start;
+    max-height: inherit;
+  }
+  & .profile__photo {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    margin: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px);
+    background: var(--hc-bg);
+
+    & img {
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+  }
+  & .profile__body {
+    max-height: min(757px, calc(100dvh - 51px));
+    padding: clamp(28px, 4vw, 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  & .profile__role {
+    margin: 0 0 6px;
+    color: var(--hc-red);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  & .profile__name {
+    margin: 0;
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  & .profile__alt {
+    margin: 4px 0 0;
+    color: var(--hc-meta);
+    font-size: 15px;
+  }
+  & .profile__schools {
+    margin: 20px 0 0;
+    padding: 14px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--hc-border);
+    color: #555;
+    font-family: var(--hc-serif);
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  & .profile__bio {
+    margin-top: 20px;
+
+    & p {
+      max-width: 62ch;
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+  }
+  & .profile__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--hc-heading);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  & .profile__close:hover {
+    background: var(--hc-red);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:popover-open {
+      animation: profile-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+}
+
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (width < 700px) {
+  .profile {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-top: 0;
+
+    & .profile__inner {
+      display: block;
+      height: 100%;
+      overflow-y: auto;
+    }
+    & .profile__photo {
+      width: 46%;
+      aspect-ratio: 2 / 3;
+      margin: 24px 0 0 24px;
+    }
+    & .profile__body {
+      max-height: none;
+      overflow: visible;
+      padding: 20px 24px 40px;
+    }
   }
 }
 

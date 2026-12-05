@@ -3,7 +3,84 @@ import React from 'react'
 
 import type { Media, PeopleBlock as Props } from '@/payload-types'
 
-export const PeopleBlock: React.FC<Props> = ({ heading, intro, style, groups }) => {
+type Person = NonNullable<NonNullable<Props['groups']>[number]['people']>[number]
+
+const labels = {
+  en: { open: 'Read profile', close: 'Close' },
+  zh: { open: '阅读简介', close: '关闭' },
+}
+
+const photoOf = (p: Person) => (p.photo && typeof p.photo === 'object' ? (p.photo as Media) : null)
+
+/** Card face shared by the plain card and the profile button */
+function CardFace({ person, kind }: { person: Person; kind: string }) {
+  const photo = photoOf(person)
+  return (
+    <>
+      {kind === 'portraits' && (
+        <span className="people__photo">
+          {photo?.url ? (
+            <Image alt="" fill sizes="(max-width: 600px) 45vw, 200px" src={photo.url} />
+          ) : (
+            <span aria-hidden="true" className="people__initial">
+              {person.name.trim().charAt(0)}
+            </span>
+          )}
+        </span>
+      )}
+      {person.role && <span className="people__role">{person.role}</span>}
+      <span className="people__name">{person.name}</span>
+      {person.altName && <span className="people__alt">{person.altName}</span>}
+      {person.detail && <span className="people__detail">{person.detail}</span>}
+    </>
+  )
+}
+
+/**
+ * A profile panel using the native popover attribute: opens from the card's
+ * button, closes on Esc, a click outside or the close button, with no script.
+ */
+function Profile({ id, person, locale }: { id: string; person: Person; locale: 'en' | 'zh' }) {
+  const photo = photoOf(person)
+  const schools = (person.schools || '').split('\n').map((s) => s.trim()).filter(Boolean)
+  const paragraphs = (person.bio || '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)
+  return (
+    <div aria-labelledby={`${id}-name`} className="profile" id={id} popover="auto" role="dialog">
+      <button className="profile__close" popoverTarget={id} popoverTargetAction="hide" type="button">
+        <span aria-hidden="true">×</span>
+        <span className="sr-only">{labels[locale].close}</span>
+      </button>
+      <div className="profile__inner">
+        {photo?.url && (
+          <div className="profile__photo">
+            <Image alt="" fill sizes="(max-width: 700px) 40vw, 320px" src={photo.url} />
+          </div>
+        )}
+        <div className="profile__body">
+          {person.role && <p className="profile__role">{person.role}</p>}
+          <h3 className="profile__name" id={`${id}-name`}>
+            {person.name}
+          </h3>
+          {person.altName && <p className="profile__alt">{person.altName}</p>}
+          {schools.length > 0 && (
+            <ul className="profile__schools">
+              {schools.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          )}
+          <div className="profile__bio">
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export const PeopleBlock: React.FC<Props & { locale?: 'en' | 'zh' }> = ({ id: blockId, heading, intro, style, groups, locale = 'en' }) => {
   const kind = style || 'portraits'
   return (
     <section className={`people people--${kind}`}>
@@ -33,24 +110,20 @@ export const PeopleBlock: React.FC<Props> = ({ heading, intro, style, groups }) 
             ) : (
               <ul className={kind === 'names' ? 'people__names' : 'people__grid'}>
                 {(group.people || []).map((p, i) => {
-                  const photo = p.photo && typeof p.photo === 'object' ? (p.photo as Media) : null
+                  const profileId = `profile-${blockId || 'b'}-${g}-${i}`
                   return (
                     <li className="people__card" key={p.id || i}>
-                      {kind === 'portraits' && (
-                        <div className="people__photo">
-                          {photo?.url ? (
-                            <Image alt="" fill sizes="(max-width: 600px) 45vw, 200px" src={photo.url} />
-                          ) : (
-                            <span aria-hidden="true" className="people__initial">
-                              {p.name.trim().charAt(0)}
-                            </span>
-                          )}
-                        </div>
+                      {p.bio ? (
+                        <>
+                          <button className="people__open" popoverTarget={profileId} type="button">
+                            <CardFace kind={kind} person={p} />
+                            <span className="people__more">{labels[locale].open}</span>
+                          </button>
+                          <Profile id={profileId} locale={locale} person={p} />
+                        </>
+                      ) : (
+                        <CardFace kind={kind} person={p} />
                       )}
-                      {p.role && <span className="people__role">{p.role}</span>}
-                      <span className="people__name">{p.name}</span>
-                      {p.altName && <span className="people__alt">{p.altName}</span>}
-                      {p.detail && <span className="people__detail">{p.detail}</span>}
                     </li>
                   )
                 })}

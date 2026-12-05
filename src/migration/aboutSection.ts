@@ -1,4 +1,9 @@
+import fs from 'fs/promises'
+import path from 'path'
 import type { Payload } from 'payload'
+import sharp from 'sharp'
+
+import profiles from './data/council-profiles.json'
 
 /**
  * Rebuilds the About section pages (About, Advisors, Council, Honorary
@@ -49,13 +54,24 @@ const ADVISORS: { en: string; zh: string; people: [string, string][] }[] = [
   { en: 'Editorial Advisor', zh: '编辑顾问', people: [['吕纪葆', 'LOO KEE POW']] },
 ]
 
-// Honorary Presidents page (four names, as on that page; English names from the Advisors page)
+// Honorary Presidents page. WordPress listed four; Ng Leng Kim added to match the
+// Advisors page (he became Honorary President after his term ended in 2024).
 const HONORARY: [string, string][] = [
   ['杨有瑞', 'YEO YEW SWEE'],
   ['吴定基', 'GOH TENG KEE'],
   ['黄世荣', 'NG SOY NG'],
   ['王勇诚', 'ONG ENG CHANG'],
+  ['黄龙金', 'NG LENG KIM'],
 ]
+
+type Profile = {
+  en: { schools: string[]; bio: string }
+  zh: { schools: string[]; bio: string }
+  original?: { file: string; box: [number, number, number, number] }
+}
+// Council write-ups from the WordPress popups, keyed by portrait file name
+const PROFILES = profiles as unknown as Record<string, Profile>
+const profileOf = (photoFile: string) => PROFILES[photoFile.split('/').pop() || '']
 
 // Presidents - Past and Present, newest first
 const PRESIDENTS: [string, string][] = [
@@ -208,7 +224,18 @@ export async function seedAbout(payload: Payload): Promise<{ done: boolean; mess
           blockType: 'people',
           style: 'portraits',
           intro: 'Term 2024 – 2027',
-          groups: [{ people: COUNCIL.map((c, i) => ({ role: c[1], name: c[2], altName: c[4], photo: photos[i] })) }],
+          groups: [
+            {
+              people: COUNCIL.map((c, i) => ({
+                role: c[1],
+                name: c[2],
+                altName: c[4],
+                photo: photos[i],
+                schools: profileOf(c[0])?.en.schools.join('\n'),
+                bio: profileOf(c[0])?.en.bio,
+              })),
+            },
+          ],
         },
       ],
       zh: [
@@ -216,7 +243,18 @@ export async function seedAbout(payload: Payload): Promise<{ done: boolean; mess
           blockType: 'people',
           style: 'portraits',
           intro: '任期 2024 – 2027',
-          groups: [{ people: COUNCIL.map((c, i) => ({ role: c[3], name: c[4], altName: c[2], photo: photos[i] })) }],
+          groups: [
+            {
+              people: COUNCIL.map((c, i) => ({
+                role: c[3],
+                name: c[4],
+                altName: c[2],
+                photo: photos[i],
+                schools: profileOf(c[0])?.zh.schools.join('\n'),
+                bio: profileOf(c[0])?.zh.bio,
+              })),
+            },
+          ],
         },
       ],
     },
@@ -237,4 +275,55 @@ export async function seedAbout(payload: Payload): Promise<{ done: boolean; mess
     done.push(key)
   }
   return { done: true, message: `About section rebuilt: ${done.join(', ')}; ${photos.filter(Boolean).length}/24 council photos found` }
+}
+
+/**
+ * Replaces the small council portraits (138x207 on WordPress) with sharp
+ * 800x1200 versions cut from the full-size originals, using the same framing
+ * as the small ones. `source` is the uploads URL of the live site, or a local
+ * uploads folder. Portraits without a larger original are left as they are.
+ */
+export async function sharpenCouncilPhotos(
+  payload: Payload,
+  source = 'https://www.hcalumni.sg/wp-content/uploads',
+): Promise<{ done: boolean; message: string; failed: string[] }> {
+  let replaced = 0
+  const failed: string[] = []
+  for (const [photoFile] of COUNCIL) {
+    const original = profileOf(photoFile)?.original
+    if (!original) continue
+    try {
+      const doc = (await payload.find({ collection: 'media', where: { wpFile: { equals: photoFile } }, limit: 1, depth: 0 })).docs[0]
+      if (!doc) throw new Error('media record not found')
+      if ((doc.width || 0) >= 800) continue // already sharpened
+      const input = /^https?:/.test(source)
+        ? Buffer.from(await (await fetchOk(`${source}/${original.file}`)).arrayBuffer())
+        : await fs.readFile(path.join(source, original.file))
+      const [left, top, width, height] = original.box
+      const data = await sharp(input)
+        .extract({ left, top, width, height })
+        .resize(800, 1200, { fit: 'cover' })
+        .jpeg({ quality: 86, mozjpeg: true })
+        .toBuffer()
+      const name = path.basename(photoFile).replace(/\.[a-z]+$/i, '') + '-portrait.jpg'
+      await payload.update({
+        collection: 'media',
+        id: doc.id,
+        data: {},
+        file: { data, mimetype: 'image/jpeg', name, size: data.length },
+        overwriteExistingFiles: true,
+        context: ctx,
+      })
+      replaced++
+    } catch (err) {
+      failed.push(`${photoFile}: ${(err as Error).message}`)
+    }
+  }
+  return { done: failed.length === 0, message: `Sharpened ${replaced} council portraits`, failed }
+}
+
+async function fetchOk(url: string) {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`${url} returned ${res.status}`)
+  return res
 }
