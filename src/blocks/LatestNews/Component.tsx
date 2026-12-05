@@ -1,6 +1,7 @@
 import configPromise from '@payload-config'
 import Image from 'next/image'
 import Link from 'next/link'
+import { newsWhere } from '@/utilities/newsWhere'
 import { getPayload } from 'payload'
 import React from 'react'
 
@@ -20,7 +21,7 @@ export const LatestNewsBlock: React.FC<Props & { locale: Locale }> = async ({ he
     depth: 1,
     sort: '-publishedAt',
     overrideAccess: false,
-    where: { languages: { contains: locale } },
+    where: await newsWhere(payload, locale),
     select: { title: true, slug: true, publishedAt: true, heroImage: true, meta: true },
   })
   if (!docs.length) return null

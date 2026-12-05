@@ -8,6 +8,7 @@ import { SITE_NAME } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { findPosts, PostsListing, postsHeading, POSTS_PER_PAGE } from '../../listing'
 import configPromise from '@payload-config'
+import { newsWhere } from '@/utilities/newsWhere'
 import { getPayload } from 'payload'
 
 export const revalidate = 600
@@ -46,7 +47,7 @@ export async function generateStaticParams() {
     const { totalDocs } = await payload.count({
       collection: 'posts',
       overrideAccess: false,
-      where: { languages: { contains: locale } },
+      where: await newsWhere(payload, locale),
     })
     const totalPages = Math.ceil(totalDocs / POSTS_PER_PAGE)
     for (let i = 1; i <= totalPages; i++) params.push({ locale, pageNumber: String(i) })

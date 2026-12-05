@@ -1,6 +1,7 @@
 import configPromise from '@payload-config'
 import Image from 'next/image'
 import Link from 'next/link'
+import { newsWhere } from '@/utilities/newsWhere'
 import { getPayload } from 'payload'
 import React from 'react'
 
@@ -25,7 +26,7 @@ export async function findPosts(locale: Locale, page = 1) {
     page,
     sort: '-publishedAt',
     overrideAccess: false,
-    where: { languages: { contains: locale } },
+    where: await newsWhere(payload, locale),
     select: { title: true, slug: true, publishedAt: true, heroImage: true, meta: true },
   })
 }

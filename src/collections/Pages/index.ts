@@ -1,6 +1,7 @@
 import { Pillars } from '@/blocks/Pillars/config'
 import { People } from '@/blocks/People/config'
 import { ActivityList } from '@/blocks/ActivityList/config'
+import { Contact } from '@/blocks/Contact/config'
 import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
@@ -81,7 +82,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [HeroBanner, CtaBand, FeatureCards, LatestNews, Pillars, People, ActivityList, Content, MediaBlock, CallToAction, Archive, FormBlock],
+              blocks: [HeroBanner, CtaBand, FeatureCards, LatestNews, Pillars, People, ActivityList, Contact, Content, MediaBlock, CallToAction, Archive, FormBlock],
               required: true,
               localized: true,
               admin: {

@@ -209,6 +209,7 @@ export interface Page {
     | PillarsBlock
     | PeopleBlock
     | ActivityListBlock
+    | ContactBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -661,6 +662,42 @@ export interface ActivityListBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'activityList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock".
+ */
+export interface ContactBlock {
+  intro?: string | null;
+  /**
+   * Ways to reach the secretariat. Each becomes a link.
+   */
+  channels?:
+    | {
+        kind: 'email' | 'phone' | 'whatsapp';
+        label: string;
+        /**
+         * Email address or phone number
+         */
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  address?: string | null;
+  /**
+   * What to search for on the map, e.g. the street address.
+   */
+  mapQuery?: string | null;
+  hours?:
+    | {
+        days: string;
+        time: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contact';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1305,6 +1342,7 @@ export interface PagesSelect<T extends boolean = true> {
         pillars?: T | PillarsBlockSelect<T>;
         people?: T | PeopleBlockSelect<T>;
         activityList?: T | ActivityListBlockSelect<T>;
+        contact?: T | ContactBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1454,6 +1492,32 @@ export interface ActivityListBlockSelect<T extends boolean = true> {
         id?: T;
       };
   contact?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock_select".
+ */
+export interface ContactBlockSelect<T extends boolean = true> {
+  intro?: T;
+  channels?:
+    | T
+    | {
+        kind?: T;
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  address?: T;
+  mapQuery?: T;
+  hours?:
+    | T
+    | {
+        days?: T;
+        time?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

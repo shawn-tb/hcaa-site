@@ -1589,6 +1589,142 @@ body.site {
   }
 }
 
+/* ---------------------------------------------------------- contact */
+
+.contact {
+  padding-block: clamp(28px, 3.5vw, 44px) clamp(56px, 7vw, 88px);
+  background: #fff;
+
+  & .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: clamp(32px, 5vw, 72px);
+  }
+  & .contact__intro {
+    max-width: 30ch;
+    margin: 0 0 clamp(24px, 3vw, 36px);
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.3;
+  }
+  & .contact__channels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--hc-border);
+  }
+  & .contact__channel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'label label' 'value action';
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--hc-border);
+    color: inherit;
+    text-decoration: none;
+  }
+  & .contact__channel .contact__label {
+    grid-area: label;
+  }
+  & .contact__value {
+    grid-area: value;
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    overflow-wrap: anywhere;
+  }
+  & .contact__action {
+    grid-area: action;
+    color: var(--hc-red);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & .contact__channel:hover .contact__value {
+    color: var(--hc-red);
+  }
+  & .contact__channel:hover .contact__action {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & .contact__label {
+    margin: 0;
+    color: var(--hc-red);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & .contact__visit {
+    padding: 28px;
+    background: var(--hc-bg);
+    border-top: 3px solid var(--hc-red);
+  }
+  & .contact__fact + .contact__fact {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hc-border);
+  }
+  & .contact__visit .contact__label {
+    margin-bottom: 10px;
+  }
+  & .contact__address {
+    margin: 0 0 12px;
+    color: var(--hc-heading);
+    font-family: var(--hc-serif);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: pre-line;
+  }
+  & .contact__directions {
+    color: var(--hc-red);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  & .contact__hours {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+
+    & div {
+      display: flex;
+      flex-direction: column;
+    }
+    & dt {
+      font-size: 15px;
+    }
+    & dd {
+      margin: 0;
+      color: var(--hc-heading);
+      font-family: var(--hc-serif);
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+  }
+  & .contact__map {
+    display: block;
+    width: 100%;
+    height: clamp(280px, 32vw, 420px);
+    margin-top: clamp(40px, 5vw, 64px);
+    border: 0;
+    background: var(--hc-bg);
+    filter: grayscale(0.35);
+  }
+}
+
+@media (width < 860px) {
+  .contact .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ------------------------------------------------------------- news list */
 
 .post-grid {
