@@ -99,6 +99,12 @@ const PRESIDENTS: [string, string][] = [
   ['颜克敬', '1923 – 1924'],
 ]
 
+// English names where the site records them (honorary presidents and the current president)
+const PRESIDENT_EN: Record<string, string> = {
+  谢明聪: 'Chia Min Chong',
+  ...Object.fromEntries(HONORARY.map(([zh, en]) => [zh, title(en)])),
+}
+
 // Council 2024-2027: photo, English role, English name, Chinese role, Chinese name
 const COUNCIL: [string, string, string, string, string][] = [
   ['2024/09/DCS_032-2.jpg', 'President', 'Chia Min Chong', '会长', '谢明聪'],
@@ -208,14 +214,35 @@ export async function seedAbout(payload: Payload): Promise<{ done: boolean; mess
         {
           blockType: 'people',
           style: 'timeline',
-          groups: [{ people: PRESIDENTS.map(([zh, years]) => ({ name: zh === '未详' ? 'Not recorded' : zh, detail: years })) }],
+          groups: [
+            {
+              people: PRESIDENTS.map(([zh, years], i) => {
+                const en = PRESIDENT_EN[zh]
+                return {
+                  name: zh === '未详' ? 'Not recorded' : en || zh,
+                  altName: en ? zh : undefined,
+                  detail: years,
+                  ...(i === 0 ? { role: 'President', photo: photos[0] } : {}),
+                }
+              }),
+            },
+          ],
         },
       ],
       zh: [
         {
           blockType: 'people',
           style: 'timeline',
-          groups: [{ people: PRESIDENTS.map(([zh, years]) => ({ name: zh, detail: years.replace('present', '至今') })) }],
+          groups: [
+            {
+              people: PRESIDENTS.map(([zh, years], i) => ({
+                name: zh,
+                altName: PRESIDENT_EN[zh],
+                detail: years.replace('present', '至今'),
+                ...(i === 0 ? { role: '会长', photo: photos[0] } : {}),
+              })),
+            },
+          ],
         },
       ],
     },

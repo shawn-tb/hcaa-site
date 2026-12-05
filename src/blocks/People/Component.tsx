@@ -6,8 +6,8 @@ import type { Media, PeopleBlock as Props } from '@/payload-types'
 type Person = NonNullable<NonNullable<Props['groups']>[number]['people']>[number]
 
 const labels = {
-  en: { open: 'Read profile', close: 'Close' },
-  zh: { open: '阅读简介', close: '关闭' },
+  en: { open: 'Read profile', close: 'Close', past: 'Past presidents', unknown: 'Not recorded' },
+  zh: { open: '阅读简介', close: '关闭', past: '历任会长', unknown: '未详' },
 }
 
 const photoOf = (p: Person) => (p.photo && typeof p.photo === 'object' ? (p.photo as Media) : null)
@@ -32,6 +32,47 @@ function CardFace({ person, kind }: { person: Person; kind: string }) {
       <span className="people__name">{person.name}</span>
       {person.altName && <span className="people__alt">{person.altName}</span>}
       {person.detail && <span className="people__detail">{person.detail}</span>}
+    </>
+  )
+}
+
+/**
+ * Roll of office holders, newest first: the current holder leads with a
+ * portrait, everyone before them follows in a grid.
+ */
+function Roll({ people, locale }: { people: Person[]; locale: 'en' | 'zh' }) {
+  const [lead, ...past] = people
+  if (!lead) return null
+  const photo = photoOf(lead)
+  return (
+    <>
+      <div className={photo?.url ? 'people__lead' : 'people__lead people__lead--plain'}>
+        {photo?.url && (
+          <div className="people__lead-photo">
+            <Image alt="" fill sizes="(max-width: 700px) 60vw, 300px" src={photo.url} />
+          </div>
+        )}
+        <div className="people__lead-body">
+          {lead.detail && <p className="people__years">{lead.detail}</p>}
+          <p className="people__name">{lead.name}</p>
+          {lead.altName && <p className="people__alt">{lead.altName}</p>}
+          {lead.role && <p className="people__role">{lead.role}</p>}
+        </div>
+      </div>
+      {past.length > 0 && (
+        <>
+          <h2 className="people__group-title">{labels[locale].past}</h2>
+          <ol className="people__roll">
+            {past.map((p, i) => (
+              <li className={p.name === labels[locale].unknown ? 'people__term people__term--unknown' : 'people__term'} key={p.id || i}>
+                <span className="people__years">{p.detail}</span>
+                <span className="people__name">{p.name}</span>
+                {p.altName && <span className="people__alt">{p.altName}</span>}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
     </>
   )
 }
@@ -95,18 +136,7 @@ export const PeopleBlock: React.FC<Props & { locale?: 'en' | 'zh' }> = ({ id: bl
           <div className="people__group" key={group.id || g}>
             {group.title && <h3 className="people__group-title">{group.title}</h3>}
             {kind === 'timeline' ? (
-              <ol className="people__timeline">
-                {(group.people || []).map((p, i) => (
-                  <li className="people__event" key={p.id || i}>
-                    <span className="people__years">{p.detail}</span>
-                    <span className="people__event-body">
-                      <span className="people__name">{p.name}</span>
-                      {p.altName && <span className="people__alt">{p.altName}</span>}
-                      {p.role && <span className="people__role">{p.role}</span>}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <Roll locale={locale} people={group.people || []} />
             ) : (
               <ul className={kind === 'names' ? 'people__names' : 'people__grid'}>
                 {(group.people || []).map((p, i) => {

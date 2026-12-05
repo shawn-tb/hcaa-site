@@ -1266,62 +1266,99 @@ body.site {
 
 /* timeline: past presidents, newest first */
 .people--timeline {
-  & .people__timeline {
+  & .people__lead {
+    display: grid;
+    grid-template-columns: minmax(180px, 280px) 1fr;
+    align-items: end;
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(48px, 7vw, 88px);
+    padding: clamp(24px, 3vw, 36px);
+    background: var(--hc-bg);
+    border-top: 3px solid var(--hc-red);
+  }
+  & .people__lead--plain {
+    grid-template-columns: 1fr;
+  }
+  & .people__lead-photo {
     position: relative;
-    max-width: 720px;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #fff;
+
+    & img {
+      object-fit: cover;
+    }
+  }
+  & .people__lead-body {
+    padding-bottom: 8px;
+
+    & p {
+      margin: 0;
+    }
+    & .people__years {
+      margin-bottom: 12px;
+      color: var(--hc-red);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    & .people__name {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.1;
+    }
+    & .people__alt {
+      margin-top: 8px;
+      color: var(--hc-text);
+      font-family: var(--hc-serif);
+      font-size: clamp(20px, 2.4vw, 26px);
+    }
+    & .people__role {
+      margin-top: 20px;
+      font-size: 15px;
+    }
+  }
+  & .people__roll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0 clamp(20px, 3vw, 40px);
     margin: 0;
     padding: 0;
     list-style: none;
-
-    /* the line */
-    &::before {
-      content: '';
-      position: absolute;
-      top: 10px;
-      bottom: 10px;
-      left: 9.5rem;
-      width: 1px;
-      background: var(--hc-border);
-    }
   }
-  & .people__event {
-    position: relative;
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    align-items: baseline;
-    padding-block: 12px;
-
-    /* the dot */
-    &::before {
-      content: '';
-      position: absolute;
-      top: 21px;
-      left: calc(9.5rem - 4px);
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--hc-red);
-      box-sizing: border-box;
-    }
-    &:first-child::before {
-      background: var(--hc-red);
-    }
+  & .people__term {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 26px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--hc-border);
   }
-  & .people__years {
-    padding-right: 24px;
+  & .people__term .people__years {
+    margin-bottom: 6px;
     color: var(--hc-red);
-    font-size: 14px;
+    font-family: var(--hc-serif);
+    font-size: 21px;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
   }
-  & .people__event-body {
-    padding-left: 28px;
+  & .people__term .people__name {
+    font-size: 19px;
   }
-  & .people__name {
-    font-size: 20px;
+  & .people__term--unknown .people__name {
+    color: var(--hc-meta);
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+@media (width < 700px) {
+  .people--timeline .people__lead {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .people--timeline .people__lead-photo {
+    width: min(100%, 220px);
+  }
+  .people--timeline .people__roll {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1329,23 +1366,6 @@ body.site {
   .pillars .pillars__grid,
   .pillars .pillars__items {
     grid-template-columns: 1fr;
-  }
-  .people--timeline .people__timeline::before {
-    left: 7.75rem;
-  }
-  .people--timeline .people__event {
-    grid-template-columns: 7.75rem 1fr;
-
-    &::before {
-      left: calc(7.75rem - 4px);
-    }
-  }
-  .people--timeline .people__years {
-    padding-right: 16px;
-    font-size: 13px;
-  }
-  .people--timeline .people__event-body {
-    padding-left: 20px;
   }
 }
 
