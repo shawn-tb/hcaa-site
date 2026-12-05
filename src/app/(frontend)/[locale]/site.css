@@ -887,6 +887,10 @@ body.site {
 .page--wide {
   background: #fff;
 }
+/* the first section under the title bar doesn't need a full section gap */
+.page--wide > div > section:first-child {
+  padding-top: clamp(28px, 3.5vw, 44px);
+}
 
 /* ------------------------------------------------- intro and points */
 
@@ -966,6 +970,10 @@ body.site {
 
   & .people__head {
     margin-bottom: clamp(28px, 4vw, 44px);
+  }
+  /* a lone intro line (no heading) sits close to what it introduces */
+  & .people__head:not(:has(.people__heading)) {
+    margin-bottom: 20px;
   }
   & .people__heading {
     margin: 0 0 8px;
