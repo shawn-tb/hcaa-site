@@ -2,6 +2,8 @@ import fs from 'fs/promises'
 import path from 'path'
 import type { Payload, Where } from 'payload'
 
+import { restoreMediaFiles } from './blobRepair'
+
 /**
  * Publications section: the Hua Ling newsletter archive and the Hwa Chong
  * Centennial Commemorative Book. Safe to re-run.
@@ -12,7 +14,9 @@ import type { Payload, Where } from 'payload'
  * inline PDF link from its text, and lays out both pages.
  */
 
-const ctx = { disableRevalidate: true }
+// A new object per call: Payload hooks keep state on req.context, so a shared
+// object would carry one call's upload state into the next.
+const ctx = () => ({ disableRevalidate: true })
 const OLD_SITE = 'https://www.hcalumni.sg/wp-content/uploads'
 
 type Lexical = { root: { children: Record<string, unknown>[] } & Record<string, unknown> }
@@ -87,7 +91,7 @@ export async function importIssuePdfs(payload: Payload, opts: { source?: string;
         collection: 'media',
         data: { alt: `Hua Ling ${n}`, wpFile: ref.wpFile },
         file: { data, mimetype: 'application/pdf', name: path.basename(ref.wpFile), size: data.length },
-        context: ctx,
+        context: ctx(),
       })
       done.push(n)
     } catch (err) {
@@ -116,7 +120,7 @@ export async function attachIssueCovers(payload: Payload, opts: { dir?: string; 
           collection: 'media',
           data: { alt: `Hua Ling issue ${n}, front page` },
           file: { data, mimetype: 'image/jpeg', name, size: data.length },
-          context: ctx,
+          context: ctx(),
         })
       }
       await payload.update({
@@ -124,7 +128,7 @@ export async function attachIssueCovers(payload: Payload, opts: { dir?: string; 
         id: post.id,
         locale: 'en',
         data: { issue: { ...(post.issue || {}), number: post.issue?.number ?? n, cover: media.id } },
-        context: ctx,
+        context: ctx(),
       })
       attached.push(n)
     } catch (err) {
@@ -132,6 +136,15 @@ export async function attachIssueCovers(payload: Payload, opts: { dir?: string; 
     }
   }
   return { attached: attached.length, failed }
+}
+
+/** Writes back any cover files missing from Blob, from the bundled covers */
+export async function restoreIssueCovers(payload: Payload, dir = COVERS_DIR) {
+  return restoreMediaFiles(payload, {
+    prefix: 'hua-ling-',
+    readOriginal: async (doc) =>
+      /^hua-ling-\d+-cover\.jpg$/.test(doc.filename || '') ? fs.readFile(path.join(dir, doc.filename!)) : null,
+  })
 }
 
 /** Removes the short paragraph that only carried the PDF link, and empty trailing paragraphs */
@@ -171,14 +184,14 @@ export async function seedPublications(payload: Payload) {
         id: post.id,
         locale: 'en',
         data: { issue: { ...(post.issue || {}), number: n, pdf: pdf?.id ?? null }, ...(en ? { content: en as never } : {}) },
-        context: ctx,
+        context: ctx(),
       })
       numbered++
       if (en) cleaned++
       const zh = await payload.findByID({ collection: 'posts', id: post.id, locale: 'zh', fallbackLocale: false, depth: 0 })
       const zhClean = withoutPdfLink(zh.content)
       if (zhClean) {
-        await payload.update({ collection: 'posts', id: post.id, locale: 'zh', data: { content: zhClean as never }, context: ctx })
+        await payload.update({ collection: 'posts', id: post.id, locale: 'zh', data: { content: zhClean as never }, context: ctx() })
       }
     } catch (err) {
       failed.push(`${n}: ${(err as Error).message}`)
@@ -237,7 +250,7 @@ export async function seedPublications(payload: Payload) {
         id: pubPage.id,
         locale,
         data: { layout: layouts[locale] as never, _status: 'published' },
-        context: ctx,
+        context: ctx(),
       })
     }
   } else failed.push('publications page missing')
@@ -273,7 +286,7 @@ export async function seedPublications(payload: Payload) {
         id: bookPage.id,
         locale,
         data: { layout: layouts[locale] as never, _status: 'published' },
-        context: ctx,
+        context: ctx(),
       })
     }
   } else failed.push('centennial page missing')

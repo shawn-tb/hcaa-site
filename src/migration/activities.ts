@@ -9,7 +9,9 @@ import type { Payload } from 'payload'
  * and photos all come from the WordPress activity posts. Safe to re-run.
  */
 
-const ctx = { disableRevalidate: true }
+// A new object per call: Payload hooks keep state on req.context, so a shared
+// object would carry one call's upload state into the next.
+const ctx = () => ({ disableRevalidate: true })
 
 type Activity = {
   wpId: number // the post's WordPress ID (English, or Chinese for Chinese-only posts)
@@ -217,7 +219,7 @@ export async function seedActivities(
           collection: 'media',
           data: { alt: post.title || zhTitle, wpFile: a.banner },
           file: { data, mimetype: 'image/png', name: path.basename(a.banner), size: data.length },
-          context: ctx,
+          context: ctx(),
         })
         images++
       }
@@ -235,7 +237,7 @@ export async function seedActivities(
             content: paragraph(d.note || (locale === 'en' ? ASK_EN : ASK_ZH)) as never,
             _status: 'published',
           },
-          context: ctx,
+          context: ctx(),
         })
       }
       updated++
@@ -269,7 +271,7 @@ export async function seedActivities(
             activity: { schedule: n.en.schedule, venue: n.en.venue },
             content: paragraph(ASK_EN) as never,
           },
-          context: ctx,
+          context: ctx(),
         })
         created++
       } else {
@@ -278,7 +280,7 @@ export async function seedActivities(
           id: post.id,
           locale: 'en',
           data: { ...shared, title: n.en.title, activity: { schedule: n.en.schedule, venue: n.en.venue } },
-          context: ctx,
+          context: ctx(),
         })
       }
       await payload.update({
@@ -292,7 +294,7 @@ export async function seedActivities(
           activity: { schedule: n.zh.schedule, venue: n.zh.venue },
           content: paragraph(ASK_ZH) as never,
         },
-        context: ctx,
+        context: ctx(),
       })
     } catch (err) {
       failed.push(`${n.en.slug}: ${(err as Error).message}`)
@@ -302,17 +304,17 @@ export async function seedActivities(
 
   // Wrong redirects
   const bad = await payload.find({ collection: 'redirects', where: { from: { in: BAD_REDIRECTS } }, limit: 20, depth: 0 })
-  for (const r of bad.docs) await payload.delete({ collection: 'redirects', id: r.id, context: ctx })
+  for (const r of bad.docs) await payload.delete({ collection: 'redirects', id: r.id, context: ctx() })
   notes.push(`removed ${bad.docs.length} wrong redirects`)
 
   // Duplicate Saturday Calligraphy post: take it out of the lists and point its URL at the real one
   const dup = (await payload.find({ collection: 'posts', where: { wpId: { equals: DUPLICATE.wpId } }, limit: 1, depth: 0, locale: 'en' })).docs[0]
   if (dup) {
-    await payload.update({ collection: 'posts', id: dup.id, locale: 'en', data: { categories: [] }, context: ctx })
+    await payload.update({ collection: 'posts', id: dup.id, locale: 'en', data: { categories: [] }, context: ctx() })
     const from = `/${dup.slug}`
     const exists = (await payload.find({ collection: 'redirects', where: { from: { equals: from } }, limit: 1 })).docs[0]
     if (!exists) {
-      await payload.create({ collection: 'redirects', data: { from, to: { type: 'custom', url: DUPLICATE.to } }, context: ctx })
+      await payload.create({ collection: 'redirects', data: { from, to: { type: 'custom', url: DUPLICATE.to } }, context: ctx() })
     }
     notes.push(`retired duplicate ${from}`)
   }
@@ -359,7 +361,7 @@ export async function seedActivities(
       id: page.id,
       locale,
       data: { layout: layouts[locale] as never, _status: 'published' },
-      context: ctx,
+      context: ctx(),
     })
   }
 

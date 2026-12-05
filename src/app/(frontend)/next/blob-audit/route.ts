@@ -2,6 +2,8 @@ import config from '@payload-config'
 import { list } from '@vercel/blob'
 import { getPayload } from 'payload'
 
+import { restoreIssueCovers } from '@/migration/publications'
+
 // Temporary: lists what Blob holds for a filename prefix and compares it with media records.
 // Enabled only while SITE_SETUP_TOKEN holds a real value.
 export const dynamic = 'force-dynamic'
@@ -12,6 +14,10 @@ export async function GET(req: Request): Promise<Response> {
   const token = process.env.SITE_SETUP_TOKEN
   if (!token || token === 'unused-revoked' || url.searchParams.get('token') !== token) {
     return new Response('Forbidden', { status: 403 })
+  }
+  if (url.searchParams.get('repair') === 'covers') {
+    const payload = await getPayload({ config })
+    return Response.json(await restoreIssueCovers(payload))
   }
   const prefix = url.searchParams.get('prefix') || ''
   const blobs: { pathname: string; size: number; uploadedAt: Date }[] = []

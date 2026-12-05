@@ -83,7 +83,9 @@ function checkTime() {
   if (opts.deadline && Date.now() > opts.deadline) throw new OutOfTime()
 }
 
-const ctx = { disableRevalidate: true }
+// A new object per call: Payload hooks keep state on req.context, so a shared
+// object would carry one call's upload state into the next.
+const ctx = () => ({ disableRevalidate: true })
 
 async function readJSON<T>(name: string): Promise<T> {
   return JSON.parse(await fs.readFile(path.join(opts.content, `${name}.json`), 'utf8')) as T
@@ -142,7 +144,7 @@ async function importMedia(payload: Payload, media: WpMedia[]) {
           name: path.basename(m.file),
           size: data.length,
         },
-        context: ctx,
+        context: ctx(),
       })
       mediaMap.set(m.file, { id: doc.id, url: doc.url || '' })
     } catch (err) {
@@ -271,12 +273,12 @@ async function importCategories(payload: Payload, cats: WpCategory[]) {
     let id = found.docs[0]?.id
     const en = c.title.en || c.title.zh || c.slug
     if (!id) {
-      const doc = await payload.create({ collection: 'categories', locale: 'en', data: { title: en, slug: c.slug, generateSlug: false }, context: ctx })
+      const doc = await payload.create({ collection: 'categories', locale: 'en', data: { title: en, slug: c.slug, generateSlug: false }, context: ctx() })
       id = doc.id
     } else {
-      await payload.update({ collection: 'categories', id, locale: 'en', data: { title: en }, context: ctx })
+      await payload.update({ collection: 'categories', id, locale: 'en', data: { title: en }, context: ctx() })
     }
-    if (c.title.zh) await payload.update({ collection: 'categories', id, locale: 'zh', data: { title: c.title.zh }, context: ctx })
+    if (c.title.zh) await payload.update({ collection: 'categories', id, locale: 'zh', data: { title: c.title.zh }, context: ctx() })
     categoryMap.set(c.key, id)
   }
   payload.logger.info(`categories: ${categoryMap.size}`)
@@ -325,10 +327,10 @@ async function importPosts(payload: Payload, posts: WpDoc[]) {
       }
       try {
         if (!id) {
-          const doc = await payload.create({ collection: 'posts', locale, data: data as never, context: ctx })
+          const doc = await payload.create({ collection: 'posts', locale, data: data as never, context: ctx() })
           id = doc.id
         } else {
-          await payload.update({ collection: 'posts', id, locale, data: data as never, context: ctx })
+          await payload.update({ collection: 'posts', id, locale, data: data as never, context: ctx() })
         }
       } catch (err) {
         payload.logger.error(`post ${v.wpId} (${locale}) ${v.slug}: ${(err as Error).message}`)
@@ -381,10 +383,10 @@ async function importPages(payload: Payload, pages: WpDoc[], redirects: WpRedire
       }
       try {
         if (!id) {
-          const doc = await payload.create({ collection: 'pages', locale, data: data as never, context: ctx })
+          const doc = await payload.create({ collection: 'pages', locale, data: data as never, context: ctx() })
           id = doc.id
         } else {
-          await payload.update({ collection: 'pages', id, locale, data: data as never, context: ctx })
+          await payload.update({ collection: 'pages', id, locale, data: data as never, context: ctx() })
         }
       } catch (err) {
         payload.logger.error(`page ${v.wpId} (${locale}) ${v.slug}: ${(err as Error).message}`)
@@ -438,8 +440,8 @@ async function importRedirects(payload: Payload, input: WpRedirect[]) {
     const found = await payload.find({ collection: 'redirects', where: { from: { equals: r.from } }, limit: 1, depth: 0 })
     if (found.docs[0] && opts.skipExisting) continue
     const data = { from: r.from, to: { type: 'custom' as const, url: r.to } }
-    if (found.docs[0]) await payload.update({ collection: 'redirects', id: found.docs[0].id, data, context: ctx })
-    else await payload.create({ collection: 'redirects', data, context: ctx })
+    if (found.docs[0]) await payload.update({ collection: 'redirects', id: found.docs[0].id, data, context: ctx() })
+    else await payload.create({ collection: 'redirects', data, context: ctx() })
     n++
   }
   payload.logger.info(`redirects: ${n}`)
@@ -516,11 +518,11 @@ export async function seedSite(payload: Payload, contentDir: string) {
   // page builder. News now lives at /posts; send the old URLs there.
   for (const wpId of [15]) {
     const id = pageByWpId.get(wpId)
-    if (id) await payload.update({ collection: 'pages', id, data: { _status: 'draft' } as never, context: ctx })
+    if (id) await payload.update({ collection: 'pages', id, data: { _status: 'draft' } as never, context: ctx() })
   }
   for (const [from, to] of [['/news', '/posts'], ['/zh/消息', '/zh/posts']]) {
     const f = await payload.find({ collection: 'redirects', where: { from: { equals: from } }, limit: 1, depth: 0 })
-    if (!f.docs[0]) await payload.create({ collection: 'redirects', data: { from, to: { type: 'custom', url: to } }, context: ctx })
+    if (!f.docs[0]) await payload.create({ collection: 'redirects', data: { from, to: { type: 'custom', url: to } }, context: ctx() })
   }
 
   // ---- main menu (WordPress "Main Menu" and "画面")
@@ -543,14 +545,14 @@ export async function seedSite(payload: Payload, contentDir: string) {
     { link: page(618, '加入我们') },
   ]
   // A "#" link renders as a plain menu heading (it only opens its dropdown)
-  await payload.updateGlobal({ slug: 'header', locale: 'en', data: { navItems: navEn } as never, context: ctx })
-  await payload.updateGlobal({ slug: 'header', locale: 'zh', data: { navItems: navZh } as never, context: ctx })
+  await payload.updateGlobal({ slug: 'header', locale: 'en', data: { navItems: navEn } as never, context: ctx() })
+  await payload.updateGlobal({ slug: 'header', locale: 'zh', data: { navItems: navZh } as never, context: ctx() })
 
   // ---- footer
   await payload.updateGlobal({
     slug: 'footer',
     locale: 'en',
-    context: ctx,
+    context: ctx(),
     data: {
       addressTitle: 'Address',
       linksTitle: 'Other Links',
@@ -567,7 +569,7 @@ export async function seedSite(payload: Payload, contentDir: string) {
   await payload.updateGlobal({
     slug: 'footer',
     locale: 'zh',
-    context: ctx,
+    context: ctx(),
     data: {
       addressTitle: '地址',
       linksTitle: '其他链接',
@@ -634,9 +636,9 @@ export async function seedSite(payload: Payload, contentDir: string) {
     },
   })
   let homeId = home?.id
-  if (!homeId) homeId = (await payload.create({ collection: 'pages', locale: 'en', data: homeData('en', homeEn) as never, context: ctx })).id
-  else await payload.update({ collection: 'pages', id: homeId, locale: 'en', data: homeData('en', homeEn) as never, context: ctx })
-  await payload.update({ collection: 'pages', id: homeId, locale: 'zh', data: homeData('zh', homeZh) as never, context: ctx })
+  if (!homeId) homeId = (await payload.create({ collection: 'pages', locale: 'en', data: homeData('en', homeEn) as never, context: ctx() })).id
+  else await payload.update({ collection: 'pages', id: homeId, locale: 'en', data: homeData('en', homeEn) as never, context: ctx() })
+  await payload.update({ collection: 'pages', id: homeId, locale: 'zh', data: homeData('zh', homeZh) as never, context: ctx() })
 
   return { done: true, message: `Site set up: home page ${homeId}, menu and footer in English and Chinese` }
 }

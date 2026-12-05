@@ -13,7 +13,9 @@ import profiles from './data/council-profiles.json'
  * Re-running it resets those five pages to this content.
  */
 
-const ctx = { disableRevalidate: true }
+// A new object per call: Payload hooks keep state on req.context, so a shared
+// object would carry one call's upload state into the next.
+const ctx = () => ({ disableRevalidate: true })
 
 /** "YEO YEW SWEE" -> "Yeo Yew Swee" */
 const title = (s: string) => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase())
@@ -297,7 +299,7 @@ export async function seedAbout(payload: Payload): Promise<{ done: boolean; mess
         id,
         locale,
         data: { _status: 'published', hero: { type: 'none' }, layout: layout[locale] } as never,
-        context: ctx,
+        context: ctx(),
       })
     }
     done.push(key)
@@ -340,7 +342,7 @@ export async function sharpenCouncilPhotos(
         data: {},
         file: { data, mimetype: 'image/jpeg', name, size: data.length },
         overwriteExistingFiles: true,
-        context: ctx,
+        context: ctx(),
       })
       replaced++
     } catch (err) {
