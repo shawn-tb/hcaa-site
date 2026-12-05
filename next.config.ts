@@ -51,7 +51,6 @@ const nextConfig: NextConfig = {
   // The WordPress import route reads content-export/*.json at runtime
   outputFileTracingIncludes: {
     '/next/import-wp': ['./content-export/**/*.json'],
-    '/next/blob-audit': ['./src/migration/data/hualing-covers/*.jpg'],
   },
   serverExternalPackages: ['jsdom'],
   redirects,
