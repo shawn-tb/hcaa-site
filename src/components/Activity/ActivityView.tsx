@@ -55,7 +55,14 @@ export async function ActivityView({ post, locale }: { post: Post; locale: Local
                   return (
                     <li key={l}>
                       <span className="activity__day">{day}</span>
-                      {time && <span className="activity__time">{time}</span>}
+                      {time
+                        .split(/\s+(?:and|和)\s+/)
+                        .filter(Boolean)
+                        .map((range) => (
+                          <span className="activity__time" key={range}>
+                            {range}
+                          </span>
+                        ))}
                     </li>
                   )
                 })}

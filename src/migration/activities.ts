@@ -104,6 +104,51 @@ const ACTIVITIES: Activity[] = [
   },
 ]
 
+// Activities added in 2027 that had no WordPress page. Times and venues
+// from the association's 2027 activities schedule. Photos reuse news posts.
+type NewActivity = {
+  kind: 'sports' | 'arts'
+  photo: string // media filename already in the library
+  en: { title: string; slug: string; schedule: string; venue: string }
+  zh: { title: string; slug: string; schedule: string; venue: string }
+}
+
+const NEW_ACTIVITIES: NewActivity[] = [
+  {
+    kind: 'sports',
+    photo: 'P2-scaled.jpeg',
+    en: {
+      title: 'Pickleball',
+      slug: 'pickleball',
+      schedule: 'Every Wednesday and Thursday: 7:00 PM – 10:00 PM\nEvery Saturday: 9:00 AM – 12:00 PM and 6:00 PM – 9:00 PM',
+      venue: 'HCIS ISH',
+    },
+    zh: {
+      title: '匹克球',
+      slug: '匹克球',
+      schedule: '每逢星期三和星期四: 7:00 PM – 10:00 PM\n每逢星期六: 9:00 AM – 12:00 PM 和 6:00 PM – 9:00 PM',
+      venue: '国际学校室内体育室',
+    },
+  },
+  {
+    kind: 'arts',
+    photo: 'IMG_9097-scaled.jpeg',
+    en: {
+      title: 'Dance Club',
+      slug: 'dance-club',
+      schedule: 'Every Saturday: 10:00 AM – 3:00 PM',
+      venue: 'HCAA Exhibition Hall',
+    },
+    zh: { title: '校友舞蹈团', slug: '校友舞蹈团', schedule: '每逢星期六: 10:00 AM – 3:00 PM', venue: '校友会展厅' },
+  },
+  {
+    kind: 'sports',
+    photo: '20251018_180645-scaled.jpg',
+    en: { title: 'Judo', slug: 'judo', schedule: 'Every Sunday: 12:00 PM – 1:30 PM', venue: 'HCI Judo Room' },
+    zh: { title: '校友柔道', slug: '校友柔道', schedule: '每逢星期天: 12:00 PM – 1:30 PM', venue: '华中柔道室' },
+  },
+]
+
 // Redirects imported from WordPress that send a live activity URL to a different page
 const BAD_REDIRECTS = ['/badminton', '/taiji-class', '/han-mo-yuan-calligraphy-group', '/hwa-chong-voices']
 // An English-only copy of the Saturday Calligraphy Group post
@@ -198,6 +243,62 @@ export async function seedActivities(
       failed.push(`${a.wpId}: ${(err as Error).message}`)
     }
   }
+
+  // New activities: create once, keep schedules current on re-runs
+  let created = 0
+  for (const n of NEW_ACTIVITIES) {
+    try {
+      const photo = (await payload.find({ collection: 'media', where: { filename: { equals: n.photo } }, limit: 1, depth: 0 })).docs[0]
+      const kindId = n.kind === 'sports' ? sportsId : artsId
+      const shared = {
+        heroImage: photo?.id ?? null,
+        categories: [activitiesId, kindId],
+        languages: ['en', 'zh'] as ('en' | 'zh')[],
+        _status: 'published' as const,
+      }
+      let post = (await payload.find({ collection: 'posts', where: { slug: { equals: n.en.slug } }, limit: 1, depth: 0, locale: 'en' })).docs[0]
+      if (!post) {
+        post = await payload.create({
+          collection: 'posts',
+          locale: 'en',
+          data: {
+            ...shared,
+            title: n.en.title,
+            slug: n.en.slug,
+            publishedAt: new Date().toISOString(),
+            activity: { schedule: n.en.schedule, venue: n.en.venue },
+            content: paragraph(ASK_EN) as never,
+          },
+          context: ctx,
+        })
+        created++
+      } else {
+        await payload.update({
+          collection: 'posts',
+          id: post.id,
+          locale: 'en',
+          data: { ...shared, title: n.en.title, activity: { schedule: n.en.schedule, venue: n.en.venue } },
+          context: ctx,
+        })
+      }
+      await payload.update({
+        collection: 'posts',
+        id: post.id,
+        locale: 'zh',
+        data: {
+          ...shared,
+          title: n.zh.title,
+          slug: n.zh.slug,
+          activity: { schedule: n.zh.schedule, venue: n.zh.venue },
+          content: paragraph(ASK_ZH) as never,
+        },
+        context: ctx,
+      })
+    } catch (err) {
+      failed.push(`${n.en.slug}: ${(err as Error).message}`)
+    }
+  }
+  notes.push(`${created} new activities created`)
 
   // Wrong redirects
   const bad = await payload.find({ collection: 'redirects', where: { from: { in: BAD_REDIRECTS } }, limit: 20, depth: 0 })
