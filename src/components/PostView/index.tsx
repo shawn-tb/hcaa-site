@@ -33,7 +33,7 @@ export function PostView({ post, locale }: { post: Post; locale: Locale }) {
           </p>
         </header>
         <div className="post__content">
-          <RichText data={post.content} enableGutter={false} enableProse={false} />
+          {post.content && <RichText data={post.content} enableGutter={false} enableProse={false} />}
         </div>
       </div>
     </article>

@@ -12,6 +12,7 @@ import { RenderBlocks, fullWidth } from '@/blocks/RenderBlocks'
 import { getSection } from '@/components/site/SectionNav'
 import { ActivityView, isActivity } from '@/components/Activity/ActivityView'
 import { IssueView, isIssue } from '@/components/Issue/IssueView'
+import { AlbumView, isAlbum } from '@/components/Album/AlbumView'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -99,6 +100,8 @@ export default async function Page({ params: paramsPromise }: Args) {
           <ActivityView locale={locale} post={post} />
         ) : isIssue(post) ? (
           <IssueView locale={locale} post={post} />
+        ) : isAlbum(post) ? (
+          <AlbumView locale={locale} post={post} />
         ) : (
           <PostView locale={locale} post={post} />
         )}

@@ -42,7 +42,7 @@ export async function ActivityView({ post, locale }: { post: Post; locale: Local
             </div>
           )}
           <div className="activity__content">
-            <RichText data={post.content} enableGutter={false} enableProse={false} />
+            {post.content && <RichText data={post.content} enableGutter={false} enableProse={false} />}
           </div>
         </div>
         <aside className="activity__panel">

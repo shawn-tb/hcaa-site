@@ -8,6 +8,7 @@ import * as migration_20261205_055226_activities from './20261205_055226_activit
 import * as migration_20261205_151015_contact_block from './20261205_151015_contact_block';
 import * as migration_20261205_153733_publications from './20261205_153733_publications';
 import * as migration_20261205_154625_issue_cover from './20261205_154625_issue_cover';
+import * as migration_20261205_172835_photo_albums from './20261205_172835_photo_albums';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261205_154625_issue_cover.up,
     down: migration_20261205_154625_issue_cover.down,
-    name: '20261205_154625_issue_cover'
+    name: '20261205_154625_issue_cover',
+  },
+  {
+    up: migration_20261205_172835_photo_albums.up,
+    down: migration_20261205_172835_photo_albums.down,
+    name: '20261205_172835_photo_albums'
   },
 ];

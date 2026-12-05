@@ -91,6 +91,8 @@ export default buildConfig({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       // Serve images straight from Blob instead of proxying them through Payload
       collections: { media: { disablePayloadAccessControl: true } },
+      // The browser sends files straight to Blob, so uploads aren't held to the 4.5 MB function limit
+      clientUploads: true,
       token: process.env.BLOB_READ_WRITE_TOKEN,
     }),
   ],

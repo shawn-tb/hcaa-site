@@ -119,6 +119,30 @@ export const Posts: CollectionConfig<'posts'> = {
               ],
             },
             {
+              name: 'album',
+              label: 'Photo album',
+              type: 'group',
+              admin: {
+                description:
+                  'Only for event photo albums. Add the photos here, not in the content, and they show as a gallery. The hero image is the album cover. Drag photos to reorder. Choose "Create new" to upload many photos at once.',
+              },
+              fields: [
+                {
+                  name: 'photos',
+                  type: 'upload',
+                  relationTo: 'media',
+                  hasMany: true,
+                  filterOptions: { mimeType: { contains: 'image' } },
+                },
+                {
+                  name: 'credit',
+                  type: 'text',
+                  localized: true,
+                  admin: { description: 'Optional, e.g. "Photos by Benny Tan"' },
+                },
+              ],
+            },
+            {
               name: 'content',
               type: 'richText',
               editor: lexicalEditor({
@@ -134,8 +158,15 @@ export const Posts: CollectionConfig<'posts'> = {
                 },
               }),
               label: false,
-              required: true,
               localized: true,
+              // Required, except for photo albums, where the photos are the content
+              validate: (value: unknown, { siblingData }: { siblingData: Record<string, unknown> }) => {
+                const photos = (siblingData?.album as { photos?: unknown[] } | undefined)?.photos
+                if (photos?.length) return true
+                const children = (value as { root?: { children?: unknown[] } } | null)?.root?.children || []
+                const filled = children.some((c) => /"text":"[^"]|"type":"block"|"type":"upload"/.test(JSON.stringify(c)))
+                return filled || 'Write something here, or add photos to the Photo album.'
+              },
             },
           ],
           label: 'Content',

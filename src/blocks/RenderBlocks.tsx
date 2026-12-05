@@ -18,6 +18,7 @@ import { ActivityListBlock } from '@/blocks/ActivityList/Component'
 import { ContactBlock } from '@/blocks/Contact/Component'
 import { IssueArchiveBlock } from '@/blocks/IssueArchive/Component'
 import { BookFeatureBlock } from '@/blocks/BookFeature/Component'
+import { AlbumIndexBlock } from '@/blocks/AlbumIndex/Component'
 
 const blockComponents = {
   archive: ArchiveBlock,
@@ -35,10 +36,11 @@ const blockComponents = {
   contact: ContactBlock,
   issueArchive: IssueArchiveBlock,
   bookFeature: BookFeatureBlock,
+  albumIndex: AlbumIndexBlock,
 }
 
 // Full-width blocks draw their own sections; the rest sit in the page's content column
-export const fullWidth = new Set<string>(['heroBanner', 'ctaBand', 'featureCards', 'latestNews', 'pillars', 'people', 'activityList', 'contact', 'issueArchive', 'bookFeature'])
+export const fullWidth = new Set<string>(['heroBanner', 'ctaBand', 'featureCards', 'latestNews', 'pillars', 'people', 'activityList', 'contact', 'issueArchive', 'bookFeature', 'albumIndex'])
 
 export const RenderBlocks: React.FC<{
   blocks: Page['layout'][0][]

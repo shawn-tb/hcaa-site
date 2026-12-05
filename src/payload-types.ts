@@ -212,6 +212,7 @@ export interface Page {
     | ContactBlock
     | IssueArchiveBlock
     | BookFeatureBlock
+    | AlbumIndexBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -272,7 +273,17 @@ export interface Post {
     cover?: (number | null) | Media;
     pdf?: (number | null) | Media;
   };
-  content: {
+  /**
+   * Only for event photo albums. Add the photos here, not in the content, and they show as a gallery. The hero image is the album cover. Drag photos to reorder. Choose "Create new" to upload many photos at once.
+   */
+  album?: {
+    photos?: (number | Media)[] | null;
+    /**
+     * Optional, e.g. "Photos by Benny Tan"
+     */
+    credit?: string | null;
+  };
+  content?: {
     root: {
       type: string;
       children: {
@@ -286,7 +297,7 @@ export interface Post {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   relatedPosts?: (number | Post)[] | null;
   categories?: (number | Category)[] | null;
   meta?: {
@@ -764,6 +775,19 @@ export interface BookFeatureBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'bookFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AlbumIndexBlock".
+ */
+export interface AlbumIndexBlock {
+  /**
+   * Lists every post that has photos in its Photo album, newest first, grouped by year.
+   */
+  intro?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'albumIndex';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1411,6 +1435,7 @@ export interface PagesSelect<T extends boolean = true> {
         contact?: T | ContactBlockSelect<T>;
         issueArchive?: T | IssueArchiveBlockSelect<T>;
         bookFeature?: T | BookFeatureBlockSelect<T>;
+        albumIndex?: T | AlbumIndexBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1624,6 +1649,15 @@ export interface BookFeatureBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AlbumIndexBlock_select".
+ */
+export interface AlbumIndexBlockSelect<T extends boolean = true> {
+  intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
@@ -1725,6 +1759,12 @@ export interface PostsSelect<T extends boolean = true> {
         number?: T;
         cover?: T;
         pdf?: T;
+      };
+  album?:
+    | T
+    | {
+        photos?: T;
+        credit?: T;
       };
   content?: T;
   relatedPosts?: T;
