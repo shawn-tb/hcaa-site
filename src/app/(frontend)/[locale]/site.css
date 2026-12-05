@@ -1271,7 +1271,7 @@ body.site {
     grid-template-columns: 120px 1fr;
     align-items: center;
     gap: clamp(20px, 3vw, 36px);
-    margin-bottom: clamp(48px, 7vw, 88px);
+    margin-bottom: clamp(28px, 3.5vw, 44px);
     padding: clamp(24px, 3vw, 36px);
     background: var(--hc-bg);
     border-top: 3px solid var(--hc-red);
