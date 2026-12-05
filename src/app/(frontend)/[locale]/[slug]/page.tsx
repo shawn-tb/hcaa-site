@@ -9,7 +9,7 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks, fullWidth } from '@/blocks/RenderBlocks'
-import { getSection, SectionNav } from '@/components/site/SectionNav'
+import { getSection } from '@/components/site/SectionNav'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -79,7 +79,6 @@ export default async function Page({ params: paramsPromise }: Args) {
         {draft && <LivePreviewListener />}
         {heroFirst && <RenderBlocks blocks={[first]} locale={locale} />}
         {!isHome && !heroFirst && <TitleBar crumbs={crumbs} locale={locale} title={page.title || ''} />}
-        {section && <SectionNav section={section} />}
         {hero?.type && hero.type !== 'none' && <RenderHero {...hero} />}
         <div className={isHome || allWide ? undefined : 'site-container page__body'}>
           <RenderBlocks blocks={body} locale={locale} />
