@@ -4,6 +4,7 @@ import { ActivityList } from '@/blocks/ActivityList/config'
 import { Contact } from '@/blocks/Contact/config'
 import { IssueArchive } from '@/blocks/IssueArchive/config'
 import { AlbumIndex } from '@/blocks/AlbumIndex/config'
+import { Membership } from '@/blocks/Membership/config'
 import { BookFeature } from '@/blocks/BookFeature/config'
 import type { CollectionConfig } from 'payload'
 
@@ -85,7 +86,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [HeroBanner, CtaBand, FeatureCards, LatestNews, Pillars, People, ActivityList, Contact, IssueArchive, BookFeature, AlbumIndex, Content, MediaBlock, CallToAction, Archive, FormBlock],
+              blocks: [HeroBanner, CtaBand, FeatureCards, LatestNews, Pillars, People, ActivityList, Contact, IssueArchive, BookFeature, AlbumIndex, Membership, Content, MediaBlock, CallToAction, Archive, FormBlock],
               required: true,
               localized: true,
               admin: {

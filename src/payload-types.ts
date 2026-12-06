@@ -213,6 +213,7 @@ export interface Page {
     | IssueArchiveBlock
     | BookFeatureBlock
     | AlbumIndexBlock
+    | MembershipBlock
     | ContentBlock
     | MediaBlock
     | CallToActionBlock
@@ -788,6 +789,88 @@ export interface AlbumIndexBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'albumIndex';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MembershipBlock".
+ */
+export interface MembershipBlock {
+  intro?: string | null;
+  types?:
+    | {
+        name: string;
+        /**
+         * The name in the other language
+         */
+        otherName?: string | null;
+        /**
+         * Show this type first and highlighted
+         */
+        featured?: boolean | null;
+        /**
+         * Who can join
+         */
+        who: string;
+        /**
+         * Optional list of who qualifies, one per line
+         */
+        eligible?: string | null;
+        /**
+         * e.g. $120
+         */
+        fee?: string | null;
+        /**
+         * e.g. one-time, or what the fee covers
+         */
+        feeNote?: string | null;
+        /**
+         * What this membership includes. Untick for things it does not include.
+         */
+        points?:
+          | {
+              text: string;
+              included?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  consent?: {
+    text?: string | null;
+    file?: (number | null) | Media;
+    fileLabel?: string | null;
+  };
+  steps?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Link to the membership portal. Leave empty to ask people to apply by email.
+   */
+  applyUrl?: string | null;
+  /**
+   * Button text when the portal link is set
+   */
+  applyLabel?: string | null;
+  /**
+   * For questions, and for applying when no portal link is set
+   */
+  email?: string | null;
+  /**
+   * Button text for applying by email
+   */
+  emailLabel?: string | null;
+  /**
+   * Small print. Separate paragraphs with a blank line.
+   */
+  notes?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'membership';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1436,6 +1519,7 @@ export interface PagesSelect<T extends boolean = true> {
         issueArchive?: T | IssueArchiveBlockSelect<T>;
         bookFeature?: T | BookFeatureBlockSelect<T>;
         albumIndex?: T | AlbumIndexBlockSelect<T>;
+        membership?: T | MembershipBlockSelect<T>;
         content?: T | ContentBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         cta?: T | CallToActionBlockSelect<T>;
@@ -1653,6 +1737,53 @@ export interface BookFeatureBlockSelect<T extends boolean = true> {
  */
 export interface AlbumIndexBlockSelect<T extends boolean = true> {
   intro?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MembershipBlock_select".
+ */
+export interface MembershipBlockSelect<T extends boolean = true> {
+  intro?: T;
+  types?:
+    | T
+    | {
+        name?: T;
+        otherName?: T;
+        featured?: T;
+        who?: T;
+        eligible?: T;
+        fee?: T;
+        feeNote?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              included?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  consent?:
+    | T
+    | {
+        text?: T;
+        file?: T;
+        fileLabel?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  applyUrl?: T;
+  applyLabel?: T;
+  email?: T;
+  emailLabel?: T;
+  notes?: T;
   id?: T;
   blockName?: T;
 }
