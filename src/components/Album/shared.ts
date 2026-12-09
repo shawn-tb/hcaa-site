@@ -22,7 +22,7 @@ export const albumLabels = {
     of: (i: number, n: number) => `${i} of ${n}`,
   },
   zh: {
-    gallery: '活动相册',
+    gallery: '照片库',
     photos: (n: number) => `${n}张照片`,
     albums: (n: number) => `${n}个相册`,
     latest: '最新相册',
