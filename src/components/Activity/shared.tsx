@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 
-import type { Media, Post } from '@/payload-types'
+import type { Activity, Media } from '@/payload-types'
 import { postPath, type Locale } from '@/i18n/config'
 
 export const activityLabels = {
@@ -22,7 +22,7 @@ export function splitSession(line: string): [string, string] {
 
 /** Turns email addresses in plain text into mailto links */
 export function Linkify({ text }: { text: string }) {
-  const parts = text.split(/([\w.+-]+@[\w-]+\.[\w.-]+)/g)
+  const parts = text.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g)
   return (
     <>
       {parts.map((p, i) => (i % 2 ? <a href={`mailto:${p}`} key={i}>{p}</a> : p))}
@@ -30,19 +30,19 @@ export function Linkify({ text }: { text: string }) {
   )
 }
 
-const imageOf = (post: Post) => (post.heroImage && typeof post.heroImage === 'object' ? (post.heroImage as Media) : null)
+export const imageOf = (a: Activity) => (a.heroImage && typeof a.heroImage === 'object' ? (a.heroImage as Media) : null)
 
-export function ActivityCard({ post, locale }: { post: Post; locale: Locale }) {
-  const image = imageOf(post)
-  const sessions = lines(post.activity?.schedule)
+export function ActivityCard({ activity, locale }: { activity: Activity; locale: Locale }) {
+  const image = imageOf(activity)
+  const sessions = lines(activity.schedule)
   return (
     <li className="activity-card">
-      <Link className="activity-card__link" href={postPath(locale, post.slug || '')}>
+      <Link className="activity-card__link" href={postPath(locale, activity.slug || '')}>
         <span className="activity-card__image">
           {image?.url && <Image alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 340px" src={image.url} />}
         </span>
         <span className="activity-card__body">
-          <span className="activity-card__title">{post.title}</span>
+          <span className="activity-card__title">{activity.title}</span>
           {sessions.length > 0 ? (
             <span className="activity-card__sessions">
               {sessions.map((l) => {
@@ -58,7 +58,7 @@ export function ActivityCard({ post, locale }: { post: Post; locale: Locale }) {
           ) : (
             <span className="activity-card__note">{activityLabels[locale].contact}</span>
           )}
-          {post.activity?.venue && <span className="activity-card__venue">{post.activity.venue}</span>}
+          {activity.venue && <span className="activity-card__venue">{activity.venue}</span>}
         </span>
       </Link>
     </li>

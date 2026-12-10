@@ -87,9 +87,8 @@ export const Posts: CollectionConfig<'posts'> = {
               name: 'activity',
               label: 'Activity details',
               type: 'group',
-              admin: {
-                description: 'Only for posts in the Activities category. Shown on the Activities page and beside the post.',
-              },
+              // Moved to the Activities collection; removed once the data has been copied
+              admin: { hidden: true },
               fields: [
                 {
                   name: 'schedule',

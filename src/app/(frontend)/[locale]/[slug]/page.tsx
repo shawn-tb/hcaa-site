@@ -10,7 +10,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks, fullWidth } from '@/blocks/RenderBlocks'
 import { getSection } from '@/components/site/SectionNav'
-import { ActivityView, isActivity } from '@/components/Activity/ActivityView'
+import { ActivityView } from '@/components/Activity/ActivityView'
 import { IssueView, isIssue } from '@/components/Issue/IssueView'
 import { AlbumView, isAlbum } from '@/components/Album/AlbumView'
 import { RenderHero } from '@/heros/RenderHero'
@@ -25,7 +25,7 @@ export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const params: { locale: Locale; slug: string }[] = []
   for (const locale of locales) {
-    for (const collection of ['pages', 'posts'] as const) {
+    for (const collection of ['pages', 'posts', 'activities'] as const) {
       const docs = await payload.find({
         collection,
         locale,
@@ -35,7 +35,7 @@ export async function generateStaticParams() {
         overrideAccess: false,
         pagination: false,
         select: { slug: true },
-        where: collection === 'posts' ? { languages: { contains: locale } } : undefined,
+        where: collection === 'pages' ? undefined : { languages: { contains: locale } },
       })
       for (const { slug } of docs.docs) if (slug && slug !== 'home') params.push({ locale, slug })
     }
@@ -90,15 +90,24 @@ export default async function Page({ params: paramsPromise }: Args) {
     )
   }
 
+  const activity = await queryBySlug({ collection: 'activities', slug: decodedSlug, locale })
+  if (activity && (draft || activity.languages?.includes(locale))) {
+    return (
+      <>
+        <PayloadRedirects disableNotFound url={url} />
+        {draft && <LivePreviewListener />}
+        <ActivityView activity={activity} locale={locale} />
+      </>
+    )
+  }
+
   const post = await queryBySlug({ collection: 'posts', slug: decodedSlug, locale })
   if (post && (draft || post.languages?.includes(locale))) {
     return (
       <>
         <PayloadRedirects disableNotFound url={url} />
         {draft && <LivePreviewListener />}
-        {isActivity(post) ? (
-          <ActivityView locale={locale} post={post} />
-        ) : isIssue(post) ? (
+        {isIssue(post) ? (
           <IssueView locale={locale} post={post} />
         ) : isAlbum(post) ? (
           <AlbumView locale={locale} post={post} />
@@ -112,10 +121,12 @@ export default async function Page({ params: paramsPromise }: Args) {
   // The slug may belong to the other language version, e.g. a language switch
   // from /some-english-slug to /zh/some-english-slug. Send visitors to the right URL.
   const other: Locale = locale === 'en' ? 'zh' : 'en'
-  const otherPost = await queryBySlug({ collection: 'posts', slug: decodedSlug, locale: other })
-  if (otherPost?.id) {
-    const translated = await findLocalizedSlug('posts', otherPost.id, locale)
-    if (translated && otherPost.languages?.includes(locale)) permanentRedirect(encodeURI(postPath(locale, translated)))
+  for (const collection of ['posts', 'activities'] as const) {
+    const otherDoc = await queryBySlug({ collection, slug: decodedSlug, locale: other })
+    if (otherDoc?.id) {
+      const translated = await findLocalizedSlug(collection, otherDoc.id, locale)
+      if (translated && otherDoc.languages?.includes(locale)) permanentRedirect(encodeURI(postPath(locale, translated)))
+    }
   }
   const otherPage = await queryBySlug({ collection: 'pages', slug: decodedSlug, locale: other })
   if (otherPage?.id) {
@@ -135,6 +146,11 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
     const meta = await generateMeta({ doc: page, locale, path: decodedSlug === 'home' ? '/' : `/${decodedSlug}` })
     return withAlternates(meta, 'pages', page.id, locale)
   }
+  const activity = await queryBySlug({ collection: 'activities', slug: decodedSlug, locale })
+  if (activity) {
+    const meta = await generateMeta({ doc: activity, locale, path: `/${decodedSlug}` })
+    return withAlternates(meta, 'activities', activity.id, locale, activity.languages)
+  }
   const post = await queryBySlug({ collection: 'posts', slug: decodedSlug, locale })
   const meta = await generateMeta({ doc: post, locale, path: `/${decodedSlug}` })
   return post ? withAlternates(meta, 'posts', post.id, locale, post.languages) : meta
@@ -143,7 +159,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 /** hreflang links between the English and Chinese versions of the same document */
 async function withAlternates(
   meta: Metadata,
-  collection: 'pages' | 'posts',
+  collection: 'pages' | 'posts' | 'activities',
   id: number | string,
   locale: Locale,
   languages?: (Locale | string)[] | null,
@@ -167,7 +183,7 @@ async function withAlternates(
 }
 
 const queryBySlug = cache(
-  async <T extends 'pages' | 'posts'>({ collection, slug, locale }: { collection: T; slug: string; locale: Locale }) => {
+  async <T extends 'pages' | 'posts' | 'activities'>({ collection, slug, locale }: { collection: T; slug: string; locale: Locale }) => {
     const { isEnabled: draft } = await draftMode()
     const payload = await getPayload({ config: configPromise })
     const result = await payload.find({
@@ -183,7 +199,7 @@ const queryBySlug = cache(
   },
 )
 
-async function findLocalizedSlug(collection: 'pages' | 'posts', id: number | string, locale: Locale) {
+async function findLocalizedSlug(collection: 'pages' | 'posts' | 'activities', id: number | string, locale: Locale) {
   const payload = await getPayload({ config: configPromise })
   const doc = await payload.findByID({
     collection,

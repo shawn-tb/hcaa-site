@@ -2,24 +2,22 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import React from 'react'
 
-import type { ActivityListBlock as Props, Post } from '@/payload-types'
+import type { Activity, ActivityListBlock as Props } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 import { ActivityCard, Linkify } from '@/components/Activity/shared'
 
-export async function activityPosts(locale: Locale, categoryId: number): Promise<Post[]> {
+/** Published activities of one type in the visitor's language, A to Z */
+export async function findActivities(locale: Locale, type: Activity['type']): Promise<Activity[]> {
   const payload = await getPayload({ config: configPromise })
   const res = await payload.find({
-    collection: 'posts',
+    collection: 'activities',
     locale,
     depth: 1,
-    limit: 100,
+    limit: 200,
+    pagination: false,
     sort: 'title',
     where: {
-      and: [
-        { categories: { contains: categoryId } },
-        { _status: { equals: 'published' } },
-        { languages: { in: [locale] } },
-      ],
+      and: [{ type: { equals: type } }, { _status: { equals: 'published' } }, { languages: { in: [locale] } }],
     },
   })
   return res.docs
@@ -28,8 +26,7 @@ export async function activityPosts(locale: Locale, categoryId: number): Promise
 export async function ActivityListBlock({ intro, groups, contact, locale }: Props & { locale: Locale }) {
   const lists = await Promise.all(
     (groups || []).map(async (g) => {
-      const id = typeof g.category === 'object' ? g.category?.id : g.category
-      return { title: g.title, posts: id ? await activityPosts(locale, id) : [] }
+      return { title: g.title, items: g.type ? await findActivities(locale, g.type) : [] }
     }),
   )
   return (
@@ -38,15 +35,15 @@ export async function ActivityListBlock({ intro, groups, contact, locale }: Prop
         {intro && <p className="activities__intro">{intro}</p>}
         {lists.map(
           (l) =>
-            l.posts.length > 0 && (
+            l.items.length > 0 && (
               <div className="activities__group" key={l.title}>
                 <h2 className="activities__group-title">
                   {l.title}
-                  <span className="activities__count">{l.posts.length}</span>
+                  <span className="activities__count">{l.items.length}</span>
                 </h2>
                 <ul className="activities__grid">
-                  {l.posts.map((p) => (
-                    <ActivityCard key={p.id} locale={locale} post={p} />
+                  {l.items.map((a) => (
+                    <ActivityCard activity={a} key={a.id} locale={locale} />
                   ))}
                 </ul>
               </div>

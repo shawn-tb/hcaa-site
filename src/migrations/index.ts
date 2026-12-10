@@ -10,6 +10,8 @@ import * as migration_20261205_153733_publications from './20261205_153733_publi
 import * as migration_20261205_154625_issue_cover from './20261205_154625_issue_cover';
 import * as migration_20261205_172835_photo_albums from './20261205_172835_photo_albums';
 import * as migration_20261206_035819_membership_block from './20261206_035819_membership_block';
+import * as migration_20261210_045512_activities_collection from './20261210_045512_activities_collection';
+import * as migration_20261210_045736_activities_contact_email from './20261210_045736_activities_contact_email';
 
 export const migrations = [
   {
@@ -70,6 +72,16 @@ export const migrations = [
   {
     up: migration_20261206_035819_membership_block.up,
     down: migration_20261206_035819_membership_block.down,
-    name: '20261206_035819_membership_block'
+    name: '20261206_035819_membership_block',
+  },
+  {
+    up: migration_20261210_045512_activities_collection.up,
+    down: migration_20261210_045512_activities_collection.down,
+    name: '20261210_045512_activities_collection',
+  },
+  {
+    up: migration_20261210_045736_activities_contact_email.up,
+    down: migration_20261210_045736_activities_contact_email.down,
+    name: '20261210_045736_activities_contact_email'
   },
 ];

@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 
+import { ACTIVITY_TYPES } from '@/collections/Activities'
+
 export const ActivityList: Block = {
   slug: 'activityList',
   interfaceName: 'ActivityListBlock',
@@ -10,10 +12,10 @@ export const ActivityList: Block = {
       name: 'groups',
       type: 'array',
       minRows: 1,
-      admin: { description: 'Each group lists the published posts in its category, A to Z.' },
+      admin: { description: 'Each group lists the published activities of its type, A to Z.' },
       fields: [
         { name: 'title', type: 'text', required: true },
-        { name: 'category', type: 'relationship', relationTo: 'categories', required: true },
+        { name: 'type', type: 'select', options: [...ACTIVITY_TYPES], required: true },
       ],
     },
     {

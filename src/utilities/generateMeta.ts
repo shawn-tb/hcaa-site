@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import type { Media, Page, Post, Config } from '../payload-types'
+import type { Activity, Media, Page, Post, Config } from '../payload-types'
 
 import { localePath, type Locale } from '@/i18n/config'
 import { mergeOpenGraph } from './mergeOpenGraph'
@@ -23,7 +23,7 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 }
 
 export const generateMeta = async (args: {
-  doc: Partial<Page> | Partial<Post> | null
+  doc: Partial<Page> | Partial<Post> | Partial<Activity> | null
   locale?: Locale
   path?: string
 }): Promise<Metadata> => {

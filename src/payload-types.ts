@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pages: Page;
     posts: Post;
+    activities: Activity;
     media: Media;
     categories: Category;
     users: User;
@@ -91,6 +92,7 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    activities: ActivitiesSelect<false> | ActivitiesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -250,9 +252,6 @@ export interface Post {
   id: number;
   title: string;
   heroImage?: (number | null) | Media;
-  /**
-   * Only for posts in the Activities category. Shown on the Activities page and beside the post.
-   */
   activity?: {
     /**
      * One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM".
@@ -674,12 +673,12 @@ export interface ActivityListBlock {
    */
   intro?: string | null;
   /**
-   * Each group lists the published posts in its category, A to Z.
+   * Each group lists the published activities of its type, A to Z.
    */
   groups?:
     | {
         title: string;
-        category: number | Category;
+        type: 'sports' | 'arts';
         id?: string | null;
       }[]
     | null;
@@ -1206,6 +1205,72 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Regular activities and interest groups. Each one appears on the Activities page under Sports or Arts and culture, A to Z.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activities".
+ */
+export interface Activity {
+  id: number;
+  title: string;
+  /**
+   * Shown on the activity card and at the top of the activity page. Landscape works best.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM". Leave empty to show "Contact us for details".
+   */
+  schedule?: string | null;
+  venue?: string | null;
+  /**
+   * Only if someone other than admin@hcalumni.sg takes enquiries, e.g. a partner club.
+   */
+  contactEmail?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Which group it is listed under on the Activities page.
+   */
+  type: 'sports' | 'arts';
+  /**
+   * Which language versions are published. The Activities page only lists activities in the visitor's language.
+   */
+  languages?: ('en' | 'zh')[] | null;
+  /**
+   * Original WordPress post ID
+   */
+  wpId?: number | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -1225,6 +1290,10 @@ export interface Redirect {
       | ({
           relationTo: 'posts';
           value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'activities';
+          value: number | Activity;
         } | null);
     url?: string | null;
   };
@@ -1402,6 +1471,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'activities';
+        value: number | Activity;
       } | null)
     | ({
         relationTo: 'media';
@@ -1665,7 +1738,7 @@ export interface ActivityListBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        category?: T;
+        type?: T;
         id?: T;
       };
   contact?: T;
@@ -1915,6 +1988,33 @@ export interface PostsSelect<T extends boolean = true> {
         id?: T;
         name?: T;
       };
+  languages?: T;
+  wpId?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "activities_select".
+ */
+export interface ActivitiesSelect<T extends boolean = true> {
+  title?: T;
+  heroImage?: T;
+  schedule?: T;
+  venue?: T;
+  contactEmail?: T;
+  content?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  type?: T;
   languages?: T;
   wpId?: T;
   generateSlug?: T;
@@ -2511,6 +2611,10 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'posts';
           value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'activities';
+          value: number | Activity;
         } | null);
     global?: string | null;
     user?: {

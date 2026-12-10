@@ -29,6 +29,18 @@ const getPostsSitemap = unstable_cache(
       },
     })
 
+    const activities = await payload.find({
+      collection: 'activities',
+      overrideAccess: false,
+      draft: false,
+      depth: 0,
+      limit: 500,
+      pagination: false,
+      where: { _status: { equals: 'published' } },
+      select: { slug: true, updatedAt: true },
+    })
+    results.docs.push(...(activities.docs as unknown as typeof results.docs))
+
     const dateFallback = new Date().toISOString()
 
     const sitemap = results.docs
