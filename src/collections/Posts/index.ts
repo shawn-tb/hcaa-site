@@ -84,22 +84,6 @@ export const Posts: CollectionConfig<'posts'> = {
               relationTo: 'media',
             },
             {
-              name: 'activity',
-              label: 'Activity details',
-              type: 'group',
-              // Moved to the Activities collection; removed once the data has been copied
-              admin: { hidden: true },
-              fields: [
-                {
-                  name: 'schedule',
-                  type: 'textarea',
-                  localized: true,
-                  admin: { description: 'One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM".' },
-                },
-                { name: 'venue', type: 'text', localized: true },
-              ],
-            },
-            {
               name: 'issue',
               label: 'Hua Ling issue',
               type: 'group',

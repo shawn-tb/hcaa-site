@@ -252,13 +252,6 @@ export interface Post {
   id: number;
   title: string;
   heroImage?: (number | null) | Media;
-  activity?: {
-    /**
-     * One session per line, e.g. "Every Tuesday: 7:30 PM – 9:30 PM".
-     */
-    schedule?: string | null;
-    venue?: string | null;
-  };
   /**
    * Only for issues of the Hua Ling newsletter. Shown in the Hua Ling archive on the Publications page.
    */
@@ -359,6 +352,7 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
+  _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
   createdAt: string;
@@ -1951,12 +1945,6 @@ export interface FormBlockSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
-  activity?:
-    | T
-    | {
-        schedule?: T;
-        venue?: T;
-      };
   issue?:
     | T
     | {
@@ -2031,6 +2019,7 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   wpFile?: T;
   caption?: T;
+  _objectKey?: T;
   folder?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -12,6 +12,7 @@ import * as migration_20261205_172835_photo_albums from './20261205_172835_photo
 import * as migration_20261206_035819_membership_block from './20261206_035819_membership_block';
 import * as migration_20261210_045512_activities_collection from './20261210_045512_activities_collection';
 import * as migration_20261210_045736_activities_contact_email from './20261210_045736_activities_contact_email';
+import * as migration_20261210_050059_remove_post_activity_fields from './20261210_050059_remove_post_activity_fields';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261210_045736_activities_contact_email.up,
     down: migration_20261210_045736_activities_contact_email.down,
-    name: '20261210_045736_activities_contact_email'
+    name: '20261210_045736_activities_contact_email',
+  },
+  {
+    up: migration_20261210_050059_remove_post_activity_fields.up,
+    down: migration_20261210_050059_remove_post_activity_fields.down,
+    name: '20261210_050059_remove_post_activity_fields'
   },
 ];
