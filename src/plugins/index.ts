@@ -57,12 +57,7 @@ export const plugins: Plugin[] = [
     // Claude's custom connector form has no field for headers, so also accept the key
     // as ?key= on the connector URL. A Bearer header still works when no key is in the URL.
     overrideAuth: (req, getDefaultMcpAccessSettings) => {
-      const url = req.url ? new URL(req.url) : null
-      const keyFromUrl = url ? url.searchParams.get('key') : null
-      // TEMP diagnostics: never logs the key itself
-      req.payload.logger.info(
-        `[mcp-auth] path=${url?.pathname} params=${url ? [...url.searchParams.keys()].join(',') : 'none'} keyLen=${keyFromUrl?.length ?? 0} bearer=${Boolean(req.headers.get('authorization'))}`,
-      )
+      const keyFromUrl = req.url ? new URL(req.url).searchParams.get('key') : null
       return getDefaultMcpAccessSettings(keyFromUrl || undefined)
     },
     mcp: {
