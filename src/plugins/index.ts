@@ -54,6 +54,12 @@ export const plugins: Plugin[] = [
       header: { description: 'Site header navigation.', enabled: { find: true, update: true } },
       footer: { description: 'Site footer links and text.', enabled: { find: true, update: true } },
     },
+    // Claude's custom connector form has no field for headers, so also accept the key
+    // as ?key= on the connector URL. A Bearer header still works when no key is in the URL.
+    overrideAuth: (req, getDefaultMcpAccessSettings) => {
+      const keyFromUrl = req.url ? new URL(req.url).searchParams.get('key') : null
+      return getDefaultMcpAccessSettings(keyFromUrl || undefined)
+    },
     mcp: {
       serverOptions: {
         serverInfo: { name: 'HCAA Website', version: '1.0.0' },
