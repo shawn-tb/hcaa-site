@@ -1,4 +1,5 @@
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
+import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
@@ -24,6 +25,41 @@ const generateURL: GenerateURL<Post | Page | Activity> = ({ doc }) => {
 }
 
 export const plugins: Plugin[] = [
+  // Lets Claude and other MCP clients work with site content at /api/mcp.
+  // Each API key belongs to a user and keeps that user's access. Deleting is left out on purpose.
+  mcpPlugin({
+    collections: {
+      pages: {
+        description: 'Site pages, built from layout blocks. Localised in English (en) and Chinese (zh).',
+        enabled: { find: true, create: true, update: true, delete: false },
+      },
+      posts: {
+        description: 'News and blog posts. Localised in English (en) and Chinese (zh).',
+        enabled: { find: true, create: true, update: true, delete: false },
+      },
+      activities: {
+        description: 'Regular alumni activities (badminton, choir, calligraphy and so on) listed on the Activities page.',
+        enabled: { find: true, create: true, update: true, delete: false },
+      },
+      categories: {
+        description: 'Post categories.',
+        enabled: { find: true, create: true, update: true, delete: false },
+      },
+      media: {
+        description: 'Images and files. Read and edit details such as alt text.',
+        enabled: { find: true, update: true, create: false, delete: false },
+      },
+    },
+    globals: {
+      header: { description: 'Site header navigation.', enabled: { find: true, update: true } },
+      footer: { description: 'Site footer links and text.', enabled: { find: true, update: true } },
+    },
+    mcp: {
+      serverOptions: {
+        serverInfo: { name: 'HCAA Website', version: '1.0.0' },
+      },
+    },
+  }),
   redirectsPlugin({
     collections: ['pages', 'posts', 'activities'],
     overrides: {

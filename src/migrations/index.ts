@@ -13,6 +13,7 @@ import * as migration_20261206_035819_membership_block from './20261206_035819_m
 import * as migration_20261210_045512_activities_collection from './20261210_045512_activities_collection';
 import * as migration_20261210_045736_activities_contact_email from './20261210_045736_activities_contact_email';
 import * as migration_20261210_050059_remove_post_activity_fields from './20261210_050059_remove_post_activity_fields';
+import * as migration_20261215_091725_add_mcp_plugin from './20261215_091725_add_mcp_plugin';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261210_050059_remove_post_activity_fields.up,
     down: migration_20261210_050059_remove_post_activity_fields.down,
-    name: '20261210_050059_remove_post_activity_fields'
+    name: '20261210_050059_remove_post_activity_fields',
+  },
+  {
+    up: migration_20261215_091725_add_mcp_plugin.up,
+    down: migration_20261215_091725_add_mcp_plugin.down,
+    name: '20261215_091725_add_mcp_plugin'
   },
 ];
